@@ -2,7 +2,7 @@
 
 **An interactive 3D/2D knowledge cosmos and full scholarly reader for [PureDhamma.net](https://puredhamma.net/) English essays**, built in the [DhammaAtlas](https://dhamma-atlas-nibbana.web.app/) ecosystem.
 
-- **Cloudflare Pages**: [puredhamma-cosmos.pages.dev](https://puredhamma-cosmos.pages.dev/)
+- **Cloudflare (Workers Static Assets)**: [puredhamma-cosmos.chamara-iresh.workers.dev](https://puredhamma-cosmos.chamara-iresh.workers.dev/)
 - **Firebase Hosting**: [dhamma-atlas-puredhamma.web.app](https://dhamma-atlas-puredhamma.web.app/)
 - **DhammaAtlas Portal**: [dhamma-atlas-nibbana.web.app](https://dhamma-atlas-nibbana.web.app/)
 

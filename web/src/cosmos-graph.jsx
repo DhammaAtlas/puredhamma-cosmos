@@ -3,13 +3,32 @@ import * as THREE from 'three';
 import { buildFocusNeighborhood, projectTo2D, starRadius } from './graph-model.mjs';
 
 const COLORS = {
-  outbound: 0xe6be6c,
-  inbound: 0x73c4b0,
-  cluster: 0x8e7c5a,
-  concept: 0x6fd1b2,
-  sutta: 0xc2a3f0,
-  selected: 0xfff0c2,
+  outbound: 0xefc975,
+  inbound: 0x6fd1b4,
+  cluster: 0x9c8862,
+  concept: 0x6fd1b4,
+  sutta: 0xc4a4f4,
+  selected: 0xfff5d4,
 };
+
+function createGlowTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.22, 'rgba(255,244,214,0.68)');
+  g.addColorStop(0.52, 'rgba(235,198,118,0.22)');
+  g.addColorStop(1, 'rgba(235,198,118,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
 
 function Cosmos2D({
   core,
@@ -20,15 +39,17 @@ function Cosmos2D({
   onSelectSutta,
   onSelectSection,
   showSectionLabels,
+  leftInset = 0,
+  rightInset = 0,
 }) {
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(1.08);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [yaw, setYaw] = useState(0.45);
   const [hover, setHover] = useState(null);
   const dragRef = useRef(null);
 
-  const width = 920;
-  const height = 560;
+  const width = 1280;
+  const height = 780;
 
   const maxPr = useMemo(
     () => Math.max(...(core?.essays?.map((e) => e.pagerank) || [0.005])),
@@ -41,7 +62,7 @@ function Cosmos2D({
   );
 
   const projectedEssays = useMemo(() => {
-    if (!core) return [];
+    if (!core) return { list: [], map: new Map() };
     const map = new Map();
     const list = core.essays.map((e) => {
       const p = projectTo2D(e.pos, width, height, yaw, 0.28);
@@ -61,15 +82,20 @@ function Cosmos2D({
     }));
   }, [core, yaw]);
 
-  const projectedSatellites = useMemo(() => {
-    return neighborhood.satellites.map((sat) => ({
-      sat,
-      ...projectTo2D(sat.pos, width, height, yaw, 0.28),
-    }));
-  }, [neighborhood.satellites, yaw]);
+  const projectedSatellites = useMemo(
+    () =>
+      neighborhood.satellites.map((sat) => ({
+        sat,
+        ...projectTo2D(sat.pos, width, height, yaw, 0.28),
+      })),
+    [neighborhood.satellites, yaw]
+  );
 
-  const selectedProj = selectedEssayId ? projectedEssays.map?.get(selectedEssayId) : null;
+  const selectedProj = selectedEssayId ? projectedEssays.map.get(selectedEssayId) : null;
   const isFiltering = filteredIds && core && filteredIds.size < core.essays.length;
+
+  // Gentle horizontal shift when side drawers are open
+  const drawerShiftX = (leftInset - rightInset) * 0.32;
 
   function onPointerDown(e) {
     if (e.target.closest('[data-interactive="true"]')) return;
@@ -90,6 +116,7 @@ function Cosmos2D({
     <div className="cosmos-stage-2d">
       <svg
         viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="xMidYMid slice"
         className="cosmos-svg"
         role="img"
         aria-label="Interactive 2D PureDhamma Cosmos constellation map"
@@ -99,40 +126,50 @@ function Cosmos2D({
         onPointerLeave={onPointerUp}
       >
         <defs>
-          <radialGradient id="cosmosBg2d" cx="50%" cy="45%" r="60%">
-            <stop offset="0%" stopColor="#261f16" />
-            <stop offset="60%" stopColor="#12100d" />
-            <stop offset="100%" stopColor="#0a0907" />
+          <radialGradient id="cosmosBg2d" cx="50%" cy="46%" r="64%">
+            <stop offset="0%" stopColor="#2a2016" />
+            <stop offset="52%" stopColor="#120f0c" />
+            <stop offset="100%" stopColor="#080706" />
           </radialGradient>
+          <filter id="starGlow2d" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
         <rect width={width} height={height} fill="url(#cosmosBg2d)" />
 
-        <g transform={`translate(${width / 2 + pan.x * zoom}, ${height / 2 + pan.y * zoom}) scale(${zoom}) translate(${-width / 2}, ${-height / 2})`}>
-          {/* Subtle armillary reference rings */}
-          <ellipse cx={width / 2} cy={height / 2} rx={340} ry={175} fill="none" stroke="#d4af371f" strokeWidth="1" />
-          <ellipse cx={width / 2} cy={height / 2} rx={240} ry={225} fill="none" stroke="#d4af3714" strokeWidth="1" transform={`rotate(-18 ${width / 2} ${height / 2})`} />
+        <g
+          transform={`translate(${width / 2 + drawerShiftX + pan.x * zoom}, ${height / 2 + pan.y * zoom}) scale(${zoom}) translate(${-width / 2}, ${-height / 2})`}
+        >
+          {/* Golden armillary rings */}
+          <ellipse cx={width / 2} cy={height / 2} rx={440} ry={220} fill="none" stroke="#d4af3722" strokeWidth="1.1" />
+          <ellipse cx={width / 2} cy={height / 2} rx={320} ry={300} fill="none" stroke="#d4af3716" strokeWidth="1" transform={`rotate(-22 ${width / 2} ${height / 2})`} />
+          <ellipse cx={width / 2} cy={height / 2} rx={520} ry={280} fill="none" stroke="#73c4b014" strokeWidth="0.9" strokeDasharray="4 6" transform={`rotate(14 ${width / 2} ${height / 2})`} />
 
           {/* Edges */}
           {neighborhood.activeEdges.map((edge, idx) => {
-            const a = projectedEssays.map?.get(edge.source);
-            const b = projectedEssays.map?.get(edge.target);
+            const a = projectedEssays.map.get(edge.source);
+            const b = projectedEssays.map.get(edge.target);
             if (!a || !b) return null;
             const mx = (a.x + b.x) / 2;
-            const my = (a.y + b.y) / 2 - 22;
+            const my = (a.y + b.y) / 2 - 28;
             const stroke =
               edge.kind === 'outbound'
-                ? '#e6be6c'
+                ? '#efc975'
                 : edge.kind === 'inbound'
-                ? '#73c4b0'
+                ? '#6fd1b4'
                 : '#b89f6d';
-            const opacity = edge.kind === 'cluster' ? 0.22 : 0.65;
+            const opacity = edge.kind === 'cluster' ? 0.24 : 0.72;
             return (
               <path
                 key={`${edge.source}-${edge.target}-${idx}`}
                 d={`M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`}
                 fill="none"
                 stroke={stroke}
-                strokeWidth={edge.kind === 'cluster' ? 0.8 : 1.35}
+                strokeWidth={edge.kind === 'cluster' ? 0.9 : 1.5}
                 strokeOpacity={opacity}
               />
             );
@@ -147,15 +184,15 @@ function Cosmos2D({
                 y1={selectedProj.y}
                 x2={x}
                 y2={y}
-                stroke={sat.kind === 'concept' ? '#6fd1b2' : '#c2a3f0'}
-                strokeOpacity={0.55}
-                strokeWidth={1.1}
+                stroke={sat.kind === 'concept' ? '#6fd1b4' : '#c4a4f4'}
+                strokeOpacity={0.58}
+                strokeWidth={1.15}
                 strokeDasharray="3 3"
               />
             ))}
 
           {/* Essay stars */}
-          {projectedEssays.list?.map(({ essay, x, y, persp }) => {
+          {projectedEssays.list.map(({ essay, x, y, persp }) => {
             const sec = core.sectionById.get(essay.section_id);
             const isSelected = essay.id === selectedEssayId;
             const isNeighbor =
@@ -164,18 +201,19 @@ function Cosmos2D({
             const dimmed =
               (selectedEssayId && !isSelected && !isNeighbor && (!isFiltering || !isMatched)) ||
               (isFiltering && !isMatched && !isSelected);
-            const r = (starRadius(essay, maxPr) * 16 * persp) * (isSelected ? 1.85 : isNeighbor ? 1.25 : 1);
+            const r = starRadius(essay, maxPr) * 19 * persp * (isSelected ? 1.95 : isNeighbor ? 1.3 : 1);
             return (
               <circle
                 key={essay.id}
                 data-interactive="true"
                 cx={x}
                 cy={y}
-                r={Math.max(2.2, Math.min(11, r))}
-                fill={isSelected ? '#fff0c2' : sec?.color || '#d4af37'}
-                fillOpacity={isSelected ? 1 : dimmed ? 0.16 : isNeighbor ? 0.95 : 0.82}
-                stroke={isSelected ? '#d4af37' : isNeighbor ? '#ffffffaa' : 'none'}
-                strokeWidth={isSelected ? 2.2 : 0.9}
+                r={Math.max(2.4, Math.min(12, r))}
+                fill={isSelected ? '#fff5d4' : sec?.color || '#d4af37'}
+                fillOpacity={isSelected ? 1 : dimmed ? 0.15 : isNeighbor ? 0.96 : 0.84}
+                stroke={isSelected ? '#efc975' : isNeighbor ? '#ffffffaa' : 'none'}
+                strokeWidth={isSelected ? 2.5 : 0.9}
+                filter={isSelected ? 'url(#starGlow2d)' : undefined}
                 style={{ cursor: 'pointer' }}
                 onMouseEnter={() => setHover({ kind: 'essay', label: essay.title, sub: sec?.name })}
                 onMouseLeave={() => setHover(null)}
@@ -184,7 +222,24 @@ function Cosmos2D({
             );
           })}
 
-          {/* Orbital concept & sutta satellites for selected essay */}
+          {/* Selected essay caption */}
+          {selectedProj && (
+            <text
+              x={selectedProj.x}
+              y={selectedProj.y + 24}
+              textAnchor="middle"
+              fontSize={12}
+              fontWeight={650}
+              fill="#fff3cc"
+              style={{ pointerEvents: 'none', textShadow: '0 2px 6px #000, 0 0 12px #000' }}
+            >
+              {selectedProj.essay.title.length > 46
+                ? selectedProj.essay.title.slice(0, 44) + '…'
+                : selectedProj.essay.title}
+            </text>
+          )}
+
+          {/* Orbital concept & sutta satellites */}
           {projectedSatellites.map(({ sat, x, y }) => (
             <g
               key={sat.id}
@@ -200,67 +255,96 @@ function Cosmos2D({
               }
             >
               <circle
-                r={sat.kind === 'concept' ? 5.5 : 5}
-                fill={sat.kind === 'concept' ? '#6fd1b2' : '#c2a3f0'}
+                r={sat.kind === 'concept' ? 6 : 5.5}
+                fill={sat.kind === 'concept' ? '#6fd1b4' : '#c4a4f4'}
                 stroke="#0b0a08"
-                strokeWidth={1.3}
+                strokeWidth={1.5}
               />
               <text
-                y={-9}
+                y={-10}
                 textAnchor="middle"
-                fontSize={10}
-                fill={sat.kind === 'concept' ? '#b7f0dc' : '#e5d4ff'}
-                style={{ pointerEvents: 'none', textShadow: '0 1px 3px #000' }}
+                fontSize={11}
+                fontWeight={600}
+                fill={sat.kind === 'concept' ? '#c2f7e6' : '#ebd9ff'}
+                style={{ pointerEvents: 'none', textShadow: '0 1px 4px #000' }}
               >
                 {sat.label}
               </text>
             </g>
           ))}
 
-          {/* Topic cluster labels */}
+          {/* Topic cluster labels (collision-filtered inside visible sky) */}
           {showSectionLabels &&
-            projectedSections
-              .filter(({ section }) => section.count >= 12)
-              .map(({ section, x, y }) => (
-                <g
-                  key={section.id}
-                  data-interactive="true"
-                  transform={`translate(${x}, ${y})`}
-                  style={{ cursor: 'pointer' }}
-                  onClick={() => onSelectSection?.(section.id)}
-                >
-                  <text
-                    textAnchor="middle"
-                    fontSize={10.5}
-                    fontWeight={600}
-                    fill={section.color}
-                    fillOpacity={0.92}
-                    style={{ textShadow: '0 1px 4px #000, 0 0 8px #000' }}
-                  >
-                    {section.name}
-                  </text>
-                </g>
-              ))}
+            (() => {
+              const placed = [];
+              if (selectedProj) {
+                placed.push({
+                  l: selectedProj.x - 130,
+                  r: selectedProj.x + 130,
+                  t: selectedProj.y - 16,
+                  b: selectedProj.y + 34,
+                });
+              }
+              for (const { x, y, sat } of projectedSatellites) {
+                const hw = Math.max(38, sat.label.length * 4.2);
+                placed.push({ l: x - hw, r: x + hw, t: y - 22, b: y + 10 });
+              }
+              const minX = 64 + leftInset * 0.7;
+              const maxX = width - 64 - rightInset * 0.7;
+              return projectedSections
+                .filter(({ section }) => section.count >= 14)
+                .map(({ section, x, y }) => {
+                  const sx = x + drawerShiftX;
+                  if (sx < minX || sx > maxX || y < 86 || y > height - 70) return null;
+                  const hw = Math.max(58, section.name.length * 3.8);
+                  const box = { l: x - hw, r: x + hw, t: y - 12, b: y + 12 };
+                  if (placed.some((b) => !(box.r + 8 < b.l || box.l - 8 > b.r || box.b + 6 < b.t || box.t - 6 > b.b))) {
+                    return null;
+                  }
+                  placed.push(box);
+                  return (
+                    <g
+                      key={section.id}
+                      data-interactive="true"
+                      transform={`translate(${x}, ${y})`}
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => onSelectSection?.(section.id)}
+                    >
+                      <text
+                        textAnchor="middle"
+                        fontSize={11.5}
+                        fontWeight={600}
+                        fill={section.color}
+                        fillOpacity={0.92}
+                        style={{ textShadow: '0 1px 5px #000, 0 0 10px #000' }}
+                      >
+                        {section.name}
+                      </text>
+                    </g>
+                  );
+                });
+            })()}
         </g>
       </svg>
 
-      <div className="cosmos-toolbar">
-        <button type="button" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(2)))} aria-label="Zoom out">−</button>
-        <button type="button" onClick={() => setZoom((z) => Math.min(3.5, +(z + 0.2).toFixed(2)))} aria-label="Zoom in">+</button>
-        <button type="button" onClick={() => setYaw((y) => y + 0.45)} aria-label="Rotate map">↻ Rotate</button>
-        <button type="button" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); setYaw(0.45); }}>Reset</button>
-      </div>
-
-      <div className="cosmos-hover-pill" aria-live="polite">
-        {hover ? (
-          <>
-            <span className={`pill-dot ${hover.kind}`} />
-            <strong>{hover.label}</strong>
-            {hover.sub && <small>· {hover.sub}</small>}
-          </>
-        ) : (
-          <span className="muted">2D Constellation Map — click any star to read, or click a Pāli concept / Sutta satellite to filter.</span>
-        )}
+      <div className="cosmos-hud-bottom" style={{ left: leftInset ? `${leftInset + 16}px` : '16px', right: rightInset ? `${rightInset + 16}px` : '16px' }}>
+        <div className="cosmos-hover-pill" aria-live="polite">
+          {hover ? (
+            <>
+              <span className={`pill-dot ${hover.kind}`} />
+              <strong>{hover.label}</strong>
+              {hover.sub && <small>· {hover.sub}</small>}
+            </>
+          ) : (
+            <span className="muted">2D Constellation Map · Drag to pan · Click any star, concept, or Sutta</span>
+          )}
+        </div>
+        <div className="cosmos-camera-bar">
+          <button type="button" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(2)))} aria-label="Zoom out">−</button>
+          <button type="button" onClick={() => setZoom((z) => Math.min(3.5, +(z + 0.2).toFixed(2)))} aria-label="Zoom in">+</button>
+          <button type="button" onClick={() => setYaw((y) => y + 0.45)} aria-label="Rotate map">↻</button>
+          <button type="button" onClick={() => { setZoom(1.08); setPan({ x: 0, y: 0 }); setYaw(0.45); }}>Reset</button>
+        </div>
       </div>
     </div>
   );
@@ -275,16 +359,19 @@ export default function CosmosGraph({
   onSelectSutta,
   onSelectSection,
   mode,
-  onModeChange,
+  showLabels,
+  leftInset = 0,
+  rightInset = 0,
 }) {
   const containerRef = useRef(null);
   const overlayRef = useRef(null);
   const sceneApiRef = useRef(null);
-  const callbacksRef = useRef({ onSelectEssay, onSelectConcept, onSelectSutta });
-  callbacksRef.current = { onSelectEssay, onSelectConcept, onSelectSutta };
+  const callbacksRef = useRef({ onSelectEssay, onSelectConcept, onSelectSutta, onSelectSection });
+  callbacksRef.current = { onSelectEssay, onSelectConcept, onSelectSutta, onSelectSection };
+  const insetsRef = useRef({ left: leftInset, right: rightInset });
+  insetsRef.current = { left: leftInset, right: rightInset };
 
   const [webglFailed, setWebglFailed] = useState(false);
-  const [showLabels, setShowLabels] = useState(true);
   const [autoRotate, setAutoRotate] = useState(true);
   const [hoverInfo, setHoverInfo] = useState(null);
 
@@ -300,7 +387,7 @@ export default function CosmosGraph({
 
   const effectiveMode = webglFailed ? '2d' : mode;
 
-  // Initialize Three.js WebGL scene
+  // Initialize full-viewport Three.js Golden Armillary Observatory
   useEffect(() => {
     if (effectiveMode !== '3d' || !core || !containerRef.current) return;
     const host = containerRef.current;
@@ -313,50 +400,94 @@ export default function CosmosGraph({
       return;
     }
 
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     host.innerHTML = '';
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 240);
+    const glowTex = createGlowTexture();
 
-    // Subtle golden celestial armillary rings
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.11 });
-    const ringGeos = [];
-    for (let i = 0; i < 3; i++) {
-      const geo = new THREE.TorusGeometry(10.5 + i * 2.2, 0.025, 8, 128);
-      const ring = new THREE.Mesh(geo, ringMat);
-      ring.rotation.set(Math.PI / 2 + i * 0.42, i * 0.35, i * 0.65);
-      scene.add(ring);
-      ringGeos.push(geo);
+    // Multi-tier Golden Dhamma Armillary rings + degree ticks
+    const armillaryGroup = new THREE.Group();
+    scene.add(armillaryGroup);
+    const disposables = [];
+
+    const ringSpecs = [
+      { r: 12.2, tube: 0.022, color: 0xd4af37, opacity: 0.14, rot: [Math.PI / 2, 0, 0] },
+      { r: 14.8, tube: 0.02, color: 0xd4af37, opacity: 0.1, rot: [Math.PI / 2 + 0.42, 0.35, 0.65] },
+      { r: 17.6, tube: 0.018, color: 0x73c4b0, opacity: 0.08, rot: [Math.PI / 2 - 0.52, -0.4, 0.25] },
+      { r: 9.2, tube: 0.015, color: 0xe6be6c, opacity: 0.08, rot: [0.22, 0.7, 0.1] },
+    ];
+    for (const spec of ringSpecs) {
+      const geo = new THREE.TorusGeometry(spec.r, spec.tube, 8, 160);
+      const mat = new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.set(...spec.rot);
+      armillaryGroup.add(mesh);
+      disposables.push(geo, mat);
     }
 
-    // Background starfield dust
+    // Fine equatorial degree tick dots
+    const tickPts = [];
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      tickPts.push(Math.cos(a) * 12.2, 0, Math.sin(a) * 12.2);
+    }
+    const tickGeo = new THREE.BufferGeometry();
+    tickGeo.setAttribute('position', new THREE.Float32BufferAttribute(tickPts, 3));
+    const tickMat = new THREE.PointsMaterial({ color: 0xf4dc9e, size: 0.09, transparent: true, opacity: 0.35 });
+    armillaryGroup.add(new THREE.Points(tickGeo, tickMat));
+    disposables.push(tickGeo, tickMat);
+
+    // Two-layer deep starfield dust
     const dustGeo = new THREE.BufferGeometry();
     const dustPts = [];
-    for (let i = 0; i < 360; i++) {
+    for (let i = 0; i < 600; i++) {
       const a = i * 2.399963229728653;
-      const r = 18 + (i % 41) * 0.45;
-      dustPts.push(Math.cos(a) * r, (((i * 29) % 57) - 28) * 0.65, Math.sin(a) * r);
+      const r = 19 + (i % 67) * 0.55;
+      dustPts.push(Math.cos(a) * r, (((i * 31) % 79) - 39) * 0.62, Math.sin(a) * r);
     }
     dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dustPts, 3));
-    const dustMat = new THREE.PointsMaterial({ color: 0xdec896, size: 0.06, transparent: true, opacity: 0.35 });
-    scene.add(new THREE.Points(dustGeo, dustMat));
+    const dustMat = new THREE.PointsMaterial({ color: 0xdec896, size: 0.085, transparent: true, opacity: 0.36 });
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+    disposables.push(dustGeo, dustMat);
 
-    // InstancedMesh for all 855 essay stars (1 draw call!)
+    // Luminous topic-cluster core halos
+    if (glowTex) {
+      for (const sec of core.sections) {
+        if (sec.count < 10) continue;
+        const sMat = new THREE.SpriteMaterial({
+          map: glowTex,
+          color: new THREE.Color(sec.color),
+          transparent: true,
+          opacity: 0.24,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const sprite = new THREE.Sprite(sMat);
+        sprite.position.set(...sec.center);
+        const sz = 2.6 + Math.sqrt(sec.count) * 0.38;
+        sprite.scale.set(sz, sz, 1);
+        scene.add(sprite);
+        disposables.push(sMat);
+      }
+    }
+
+    // InstancedMesh for all 855 essay stars (single draw call)
     const maxPr = Math.max(...core.essays.map((e) => e.pagerank), 0.005);
-    const starGeo = new THREE.SphereGeometry(1, 14, 14);
+    const starGeo = new THREE.SphereGeometry(1, 16, 16);
     const starMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const count = core.essays.length;
-    const starMesh = new THREE.InstancedMesh(starGeo, starMat, count);
+    const starMesh = new THREE.InstancedMesh(starGeo, starMat, core.essays.length);
     starMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    disposables.push(starGeo, starMat);
 
     const dummy = new THREE.Object3D();
     const baseColors = [];
-    const essayIndexById = new Map();
 
     core.essays.forEach((e, idx) => {
-      essayIndexById.set(e.id, idx);
       const sec = core.sectionById.get(e.section_id);
       const c = new THREE.Color(sec?.color || '#d4af37');
       baseColors.push(c);
@@ -371,20 +502,53 @@ export default function CosmosGraph({
     if (starMesh.instanceColor) starMesh.instanceColor.needsUpdate = true;
     scene.add(starMesh);
 
-    // Dynamic layers: edges + satellite meshes
+    // Radiant selection halo + hover halo sprites
+    let selectionHalo = null;
+    let hoverHalo = null;
+    if (glowTex) {
+      const selHaloMat = new THREE.SpriteMaterial({
+        map: glowTex,
+        color: 0xffe8a3,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      selectionHalo = new THREE.Sprite(selHaloMat);
+      selectionHalo.visible = false;
+      scene.add(selectionHalo);
+      disposables.push(selHaloMat);
+
+      const hovHaloMat = new THREE.SpriteMaterial({
+        map: glowTex,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      hoverHalo = new THREE.Sprite(hovHaloMat);
+      hoverHalo.visible = false;
+      scene.add(hoverHalo);
+      disposables.push(hovHaloMat);
+    }
+
+    // Dynamic layers: curved citation arcs + flowing light sparks + orbital satellites
     const dynamicGroup = new THREE.Group();
     scene.add(dynamicGroup);
     const satelliteMeshes = [];
+    let flowCurves = []; // { curve: QuadraticBezierCurve3, color: Color, phase: number }
+    let flowPoints = null;
 
     // Camera orbit state
     const orbit = {
       yaw: 0.45,
-      pitch: 0.34,
-      distance: 28,
+      pitch: 0.32,
+      distance: 27,
       target: new THREE.Vector3(0, 0, 0),
       goalTarget: new THREE.Vector3(0, 0, 0),
-      goalDistance: 28,
-      autoRotate: true,
+      goalDistance: 27,
+      autoRotate: !reducedMotion,
       dragging: false,
       moved: false,
       lastX: 0,
@@ -396,10 +560,24 @@ export default function CosmosGraph({
     let hoveredIdx = -1;
     let hoveredSat = null;
     let animId = 0;
+    let clock = 0;
+
+    function applyCameraViewOffset(w, h) {
+      // Shift frustum center into the unobstructed sky between open side drawers
+      const { left, right } = insetsRef.current;
+      const shiftX = (right - left) * 0.44;
+      if (Math.abs(shiftX) > 2 && w > 640) {
+        camera.setViewOffset(w, h, shiftX, 0, w, h);
+      } else {
+        camera.clearViewOffset();
+      }
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
 
     function updateCamera() {
-      orbit.target.lerp(orbit.goalTarget, 0.09);
-      orbit.distance += (orbit.goalDistance - orbit.distance) * 0.09;
+      orbit.target.lerp(orbit.goalTarget, 0.085);
+      orbit.distance += (orbit.goalDistance - orbit.distance) * 0.085;
       const cp = Math.cos(orbit.pitch);
       const sp = Math.sin(orbit.pitch);
       camera.position.set(
@@ -417,8 +595,15 @@ export default function CosmosGraph({
       const h = host.clientHeight;
       if (!w || !h) return;
 
+      const { left, right } = insetsRef.current;
+      const minX = left + 82;
+      const maxX = w - right - 82;
+      const minY = 92;
+      const maxY = h - 82;
+
       const v = new THREE.Vector3();
       const placed = [];
+
       for (const el of ov.children) {
         const px = Number(el.dataset.x);
         const py = Number(el.dataset.y);
@@ -430,24 +615,24 @@ export default function CosmosGraph({
         }
         const sx = (v.x * 0.5 + 0.5) * w;
         const sy = (-v.y * 0.5 + 0.5) * h;
-        const marginX = 68;
-        const marginY = 18;
-        if (sx < marginX || sx > w - marginX || sy < marginY || sy > h - marginY) {
+        if (sx < minX || sx > maxX || sy < minY || sy > maxY) {
           el.style.display = 'none';
           continue;
         }
         const isSel = el.classList.contains('selected');
-        const box = { l: sx - 58, r: sx + 58, t: sy - 14, b: sy + 14 };
-        const priority = el.dataset.priority === 'true';
-        if (!priority && placed.some((b) => !(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b))) {
+        const halfW = Math.min(138, Math.max(46, (el.textContent?.length || 8) * 3.9 + 12));
+        const yOff = isSel ? 24 : -20;
+        const box = { l: sx - halfW, r: sx + halfW, t: sy + yOff - 14, b: sy + yOff + 14 };
+
+        if (!isSel && placed.some((b) => !(box.r + 8 < b.l || box.l - 8 > b.r || box.b + 6 < b.t || box.t - 6 > b.b))) {
           el.style.display = 'none';
           continue;
         }
         placed.push(box);
-        el.style.display = 'block';
+        el.style.display = 'inline-flex';
         el.style.transform = isSel
-          ? `translate(-50%, 55%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`
-          : `translate(-50%, -115%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+          ? `translate(-50%, 62%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`
+          : `translate(-50%, -120%) translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
       }
     }
 
@@ -473,6 +658,7 @@ export default function CosmosGraph({
     }
 
     const onDown = (e) => {
+      if (e.target !== renderer.domElement) return;
       orbit.dragging = true;
       orbit.moved = false;
       orbit.lastX = e.clientX;
@@ -483,18 +669,24 @@ export default function CosmosGraph({
         const dx = e.clientX - orbit.lastX;
         const dy = e.clientY - orbit.lastY;
         if (Math.abs(dx) + Math.abs(dy) > 2) orbit.moved = true;
-        orbit.yaw -= dx * 0.0065;
-        orbit.pitch = Math.max(-1.25, Math.min(1.25, orbit.pitch + dy * 0.0065));
+        orbit.yaw -= dx * 0.006;
+        orbit.pitch = Math.max(-1.25, Math.min(1.25, orbit.pitch + dy * 0.006));
         orbit.lastX = e.clientX;
         orbit.lastY = e.clientY;
         renderer.domElement.style.cursor = 'grabbing';
         return;
       }
 
+      if (e.target !== renderer.domElement) return;
       const hit = pickAt(e.clientX, e.clientY);
       if (hit?.type === 'sat') {
         hoveredIdx = -1;
         hoveredSat = hit.sat;
+        if (hoverHalo) {
+          hoverHalo.position.set(...hit.sat.pos);
+          hoverHalo.scale.set(1.5, 1.5, 1);
+          hoverHalo.visible = true;
+        }
         renderer.domElement.style.cursor = 'pointer';
         setHoverInfo({ kind: hit.sat.kind, label: hit.sat.label, sub: hit.sat.sublabel });
       } else if (hit?.type === 'essay') {
@@ -503,6 +695,11 @@ export default function CosmosGraph({
           hoveredIdx = hit.idx;
           const essay = core.essays[hit.idx];
           const sec = core.sectionById.get(essay.section_id);
+          if (hoverHalo) {
+            hoverHalo.position.set(...essay.pos);
+            hoverHalo.scale.set(1.9, 1.9, 1);
+            hoverHalo.visible = true;
+          }
           setHoverInfo({ kind: 'essay', label: essay.title, sub: sec?.name });
         }
         renderer.domElement.style.cursor = 'pointer';
@@ -510,12 +707,14 @@ export default function CosmosGraph({
         if (hoveredIdx !== -1 || hoveredSat) {
           hoveredIdx = -1;
           hoveredSat = null;
+          if (hoverHalo) hoverHalo.visible = false;
           setHoverInfo(null);
         }
         renderer.domElement.style.cursor = 'grab';
       }
     };
     const onUp = (e) => {
+      if (!orbit.dragging) return;
       const wasMoved = orbit.moved;
       orbit.dragging = false;
       renderer.domElement.style.cursor = 'grab';
@@ -545,8 +744,7 @@ export default function CosmosGraph({
       const h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      applyCameraViewOffset(w, h);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(host);
@@ -554,9 +752,14 @@ export default function CosmosGraph({
 
     const api = {
       orbit,
+      updateInsets() {
+        const w = host.clientWidth;
+        const h = host.clientHeight;
+        if (w && h) applyCameraViewOffset(w, h);
+      },
       syncVisuals(selId, filtSet, neigh) {
         const isFiltering = filtSet && filtSet.size < core.essays.length;
-        const dimColor = new THREE.Color('#2a241d');
+        const dimColor = new THREE.Color('#201b15');
         const selColor = new THREE.Color(COLORS.selected);
         const tempColor = new THREE.Color();
 
@@ -564,10 +767,11 @@ export default function CosmosGraph({
           const isSel = e.id === selId;
           const isNeighbor = neigh.outboundIds.has(e.id) || neigh.inboundIds.has(e.id);
           const isMatched = !isFiltering || filtSet.has(e.id);
-          const dimmed = (isFiltering && !isMatched && !isSel) || (selId && !isSel && !isNeighbor && !isFiltering);
+          const dimmed =
+            (isFiltering && !isMatched && !isSel) || (selId && !isSel && !isNeighbor && !isFiltering);
 
           const baseR = starRadius(e, maxPr);
-          const scale = isSel ? baseR * 2.15 : isNeighbor ? baseR * 1.4 : dimmed ? baseR * 0.65 : baseR;
+          const scale = isSel ? baseR * 2.3 : isNeighbor ? baseR * 1.48 : dimmed ? baseR * 0.62 : baseR;
           dummy.position.set(e.pos[0], e.pos[1], e.pos[2]);
           dummy.scale.setScalar(scale);
           dummy.updateMatrix();
@@ -585,15 +789,28 @@ export default function CosmosGraph({
         starMesh.instanceMatrix.needsUpdate = true;
         if (starMesh.instanceColor) starMesh.instanceColor.needsUpdate = true;
 
-        // Clear old dynamic edges and satellites
+        if (selectionHalo) {
+          if (selId && core.essayById.has(selId)) {
+            const p = core.essayById.get(selId).pos;
+            selectionHalo.position.set(p[0], p[1], p[2]);
+            selectionHalo.scale.set(2.9, 2.9, 1);
+            selectionHalo.visible = true;
+          } else {
+            selectionHalo.visible = false;
+          }
+        }
+
+        // Clear previous dynamic edges, flow particles, and satellites
         while (dynamicGroup.children.length) {
           const child = dynamicGroup.children.pop();
           child.geometry?.dispose();
           child.material?.dispose();
         }
         satelliteMeshes.length = 0;
+        flowCurves = [];
+        flowPoints = null;
 
-        // Draw curved citation arcs grouped by kind
+        // Curved citation arcs grouped by kind + animated flowing sparks
         const byKind = { outbound: [], inbound: [], cluster: [] };
         for (const edge of neigh.activeEdges) {
           const a = core.essayById.get(edge.source);
@@ -605,33 +822,70 @@ export default function CosmosGraph({
         for (const [kind, pairs] of Object.entries(byKind)) {
           if (!pairs.length) continue;
           const pts = [];
-          for (const [ap, bp] of pairs) {
+          pairs.forEach(([ap, bp], idx) => {
             const va = new THREE.Vector3(...ap);
             const vb = new THREE.Vector3(...bp);
             const mid = va.clone().lerp(vb, 0.5);
-            mid.y += Math.min(2.4, va.distanceTo(vb) * 0.16);
-            const curve = new THREE.QuadraticBezierCurve3(va, mid, vb).getPoints(14);
+            mid.y += Math.min(2.6, va.distanceTo(vb) * 0.17);
+            const curveObj = new THREE.QuadraticBezierCurve3(va, mid, vb);
+            const curve = curveObj.getPoints(16);
             for (let i = 1; i < curve.length; i++) {
               pts.push(curve[i - 1], curve[i]);
             }
-          }
+            if ((kind === 'outbound' || kind === 'inbound') && flowCurves.length < 48) {
+              flowCurves.push({
+                curve: curveObj,
+                color: new THREE.Color(COLORS[kind]),
+                phase: (idx * 0.173) % 1,
+              });
+            }
+          });
           const geo = new THREE.BufferGeometry().setFromPoints(pts);
           const mat = new THREE.LineBasicMaterial({
             color: COLORS[kind],
             transparent: true,
-            opacity: kind === 'cluster' ? 0.25 : 0.72,
+            opacity: kind === 'cluster' ? 0.24 : 0.72,
           });
           dynamicGroup.add(new THREE.LineSegments(geo, mat));
         }
 
-        // Draw orbital concept/sutta satellites for selected essay
+        // Create flowing spark particles along active outbound/inbound arcs
+        if (flowCurves.length && !reducedMotion) {
+          const positions = new Float32Array(flowCurves.length * 3);
+          const colors = new Float32Array(flowCurves.length * 3);
+          flowCurves.forEach((fc, i) => {
+            const pt = fc.curve.getPoint(fc.phase);
+            positions[i * 3] = pt.x;
+            positions[i * 3 + 1] = pt.y;
+            positions[i * 3 + 2] = pt.z;
+            colors[i * 3] = fc.color.r;
+            colors[i * 3 + 1] = fc.color.g;
+            colors[i * 3 + 2] = fc.color.b;
+          });
+          const fGeo = new THREE.BufferGeometry();
+          fGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          fGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+          const fMat = new THREE.PointsMaterial({
+            size: 0.38,
+            map: glowTex || undefined,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.95,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          flowPoints = new THREE.Points(fGeo, fMat);
+          dynamicGroup.add(flowPoints);
+        }
+
+        // Orbital concept & sutta satellites
         if (selId && core.essayById.has(selId) && neigh.satellites.length) {
           const selPos = new THREE.Vector3(...core.essayById.get(selId).pos);
           const spokePts = [];
           for (const sat of neigh.satellites) {
             const geo =
               sat.kind === 'concept'
-                ? new THREE.OctahedronGeometry(0.24, 0)
+                ? new THREE.OctahedronGeometry(0.25, 0)
                 : new THREE.BoxGeometry(0.32, 0.32, 0.32);
             const mat = new THREE.MeshBasicMaterial({
               color: sat.kind === 'concept' ? COLORS.concept : COLORS.sutta,
@@ -647,11 +901,9 @@ export default function CosmosGraph({
           const spokeMat = new THREE.LineBasicMaterial({ color: 0xb7a68a, transparent: true, opacity: 0.45 });
           dynamicGroup.add(new THREE.LineSegments(spokeGeo, spokeMat));
 
-          // Gently focus camera toward selected star
           orbit.goalTarget.copy(selPos);
-          orbit.goalDistance = Math.min(orbit.goalDistance, 17);
+          orbit.goalDistance = Math.min(orbit.goalDistance, 16.5);
         } else if (isFiltering && filtSet.size > 0 && filtSet.size < core.essays.length) {
-          // Focus centroid of filtered constellation
           const centroid = new THREE.Vector3();
           let n = 0;
           for (const id of filtSet) {
@@ -671,9 +923,9 @@ export default function CosmosGraph({
       },
       resetView() {
         orbit.goalTarget.set(0, 0, 0);
-        orbit.goalDistance = 28;
+        orbit.goalDistance = 27;
         orbit.yaw = 0.45;
-        orbit.pitch = 0.34;
+        orbit.pitch = 0.32;
       },
       zoomBy(delta) {
         orbit.goalDistance = Math.max(8, Math.min(48, orbit.goalDistance + delta));
@@ -682,8 +934,27 @@ export default function CosmosGraph({
     sceneApiRef.current = api;
 
     const tick = () => {
+      clock += 0.012;
       if (orbit.autoRotate && !orbit.dragging) {
-        orbit.yaw += 0.0014;
+        orbit.yaw += 0.0012;
+      }
+      if (!reducedMotion) {
+        armillaryGroup.rotation.y += 0.00045;
+        dustPoints.rotation.y -= 0.0002;
+        if (selectionHalo?.visible) {
+          const pulse = 2.75 + Math.sin(clock * 2.2) * 0.35;
+          selectionHalo.scale.set(pulse, pulse, 1);
+        }
+        if (flowPoints && flowCurves.length) {
+          const posAttr = flowPoints.geometry.getAttribute('position');
+          for (let i = 0; i < flowCurves.length; i++) {
+            const fc = flowCurves[i];
+            const t = (fc.phase + clock * 0.34) % 1;
+            const pt = fc.curve.getPoint(t);
+            posAttr.setXYZ(i, pt.x, pt.y, pt.z);
+          }
+          posAttr.needsUpdate = true;
+        }
       }
       updateCamera();
       renderer.render(scene, camera);
@@ -705,12 +976,8 @@ export default function CosmosGraph({
         c.geometry?.dispose();
         c.material?.dispose();
       }
-      ringGeos.forEach((g) => g.dispose());
-      ringMat.dispose();
-      dustGeo.dispose();
-      dustMat.dispose();
-      starGeo.dispose();
-      starMat.dispose();
+      disposables.forEach((d) => d.dispose?.());
+      glowTex?.dispose();
       renderer.dispose();
       dom.remove();
     };
@@ -719,6 +986,10 @@ export default function CosmosGraph({
   useEffect(() => {
     sceneApiRef.current?.syncVisuals(selectedEssayId, filteredIds, neighborhood);
   }, [selectedEssayId, filteredIds, neighborhood, effectiveMode]);
+
+  useEffect(() => {
+    sceneApiRef.current?.updateInsets();
+  }, [leftInset, rightInset]);
 
   useEffect(() => {
     if (sceneApiRef.current) {
@@ -735,6 +1006,7 @@ export default function CosmosGraph({
         key: `sel-${e.id}`,
         text: e.title,
         kind: 'selected',
+        refId: e.id,
         pos: e.pos,
         priority: true,
       });
@@ -744,17 +1016,19 @@ export default function CosmosGraph({
         key: sat.id,
         text: sat.label,
         kind: sat.kind,
+        refId: sat.refId,
         pos: sat.pos,
         priority: true,
       });
     }
     if (showLabels) {
       for (const sec of core.sections) {
-        if (sec.count >= 12) {
+        if (sec.count >= 14) {
           items.push({
             key: `sec-${sec.id}`,
             text: `${sec.name} (${sec.count})`,
             kind: 'section',
+            refId: sec.id,
             pos: sec.center,
             priority: false,
             color: sec.color,
@@ -765,81 +1039,68 @@ export default function CosmosGraph({
     return items;
   }, [core, effectiveMode, selectedEssayId, neighborhood.satellites, showLabels]);
 
-  return (
-    <section className="cosmos-panel" aria-label="Interactive PureDhamma Cosmos">
-      <div className="cosmos-topbar">
-        <div className="cosmos-legend">
-          <span className="legend-dot outbound">Outbound citation</span>
-          <span className="legend-dot inbound">Cited by</span>
-          <span className="legend-dot concept">Pāli concept</span>
-          <span className="legend-dot sutta">Tipiṭaka Sutta</span>
-        </div>
-        <div className="cosmos-mode-switch" role="group" aria-label="View mode">
-          <button
-            type="button"
-            aria-pressed={effectiveMode === '3d'}
-            disabled={webglFailed}
-            onClick={() => onModeChange('3d')}
-          >
-            3D Cosmos
-          </button>
-          <button
-            type="button"
-            aria-pressed={effectiveMode === '2d'}
-            onClick={() => onModeChange('2d')}
-          >
-            2D Map
-          </button>
-          <button
-            type="button"
-            aria-pressed={showLabels}
-            onClick={() => setShowLabels((v) => !v)}
-          >
-            Labels
-          </button>
-        </div>
-      </div>
+  function handleLabelClick(lbl) {
+    if (lbl.kind === 'section') callbacksRef.current.onSelectSection?.(lbl.refId);
+    else if (lbl.kind === 'concept') callbacksRef.current.onSelectConcept?.(lbl.refId);
+    else if (lbl.kind === 'sutta') callbacksRef.current.onSelectSutta?.(lbl.refId);
+    else if (lbl.kind === 'selected') callbacksRef.current.onSelectEssay?.(lbl.refId);
+  }
 
+  return (
+    <section className="cosmos-viewport" aria-label="Interactive PureDhamma Cosmos">
       {effectiveMode === '3d' ? (
         <div className="cosmos-stage-3d">
           <div className="cosmos-canvas-host" ref={containerRef} />
-          <div className="cosmos-label-overlay" ref={overlayRef} aria-hidden="true">
+          <div className="cosmos-label-overlay" ref={overlayRef}>
             {overlayLabels.map((lbl) => (
-              <span
+              <button
                 key={lbl.key}
+                type="button"
                 className={`cosmos-label ${lbl.kind}`}
                 data-x={lbl.pos[0]}
                 data-y={lbl.pos[1]}
                 data-z={lbl.pos[2]}
                 data-priority={lbl.priority ? 'true' : 'false'}
-                style={lbl.color ? { borderColor: `${lbl.color}66`, color: lbl.color } : undefined}
+                style={lbl.color ? { borderColor: `${lbl.color}55`, color: lbl.color } : undefined}
+                onClick={() => handleLabelClick(lbl)}
               >
                 {lbl.text}
-              </span>
+              </button>
             ))}
           </div>
 
-          <div className="cosmos-toolbar">
-            <button type="button" onClick={() => sceneApiRef.current?.zoomBy(4)} aria-label="Zoom out">−</button>
-            <button type="button" onClick={() => sceneApiRef.current?.zoomBy(-4)} aria-label="Zoom in">+</button>
-            <button type="button" aria-pressed={autoRotate} onClick={() => setAutoRotate((v) => !v)}>
-              {autoRotate ? 'Pause orbit' : 'Orbit'}
-            </button>
-            <button type="button" onClick={() => sceneApiRef.current?.resetView()}>Reset</button>
-          </div>
+          <div
+            className="cosmos-hud-bottom"
+            style={{
+              left: leftInset ? `${leftInset + 16}px` : '16px',
+              right: rightInset ? `${rightInset + 16}px` : '16px',
+            }}
+          >
+            <div className="cosmos-hover-pill" aria-live="polite">
+              {hoverInfo ? (
+                <>
+                  <span className={`pill-dot ${hoverInfo.kind}`} />
+                  <strong>{hoverInfo.label}</strong>
+                  {hoverInfo.sub && <small>· {hoverInfo.sub}</small>}
+                </>
+              ) : (
+                <div className="cosmos-legend-inline">
+                  <span className="legend-dot outbound">Outbound</span>
+                  <span className="legend-dot inbound">Inbound</span>
+                  <span className="legend-dot concept">Pāli concept</span>
+                  <span className="legend-dot sutta">Sutta</span>
+                </div>
+              )}
+            </div>
 
-          <div className="cosmos-hover-pill" aria-live="polite">
-            {hoverInfo ? (
-              <>
-                <span className={`pill-dot ${hoverInfo.kind}`} />
-                <strong>{hoverInfo.label}</strong>
-                {hoverInfo.sub && <small>· {hoverInfo.sub}</small>}
-              </>
-            ) : (
-              <span className="muted">
-                Drag to orbit · Scroll to zoom · Click any star to open its full essay &amp; constellation.
-              </span>
-            )}
+            <div className="cosmos-camera-bar">
+              <button type="button" onClick={() => sceneApiRef.current?.zoomBy(4)} aria-label="Zoom out">−</button>
+              <button type="button" onClick={() => sceneApiRef.current?.zoomBy(-4)} aria-label="Zoom in">+</button>
+              <button type="button" aria-pressed={autoRotate} onClick={() => setAutoRotate((v) => !v)}>
+                {autoRotate ? 'Pause' : 'Orbit'}
+              </button>
+              <button type="button" onClick={() => sceneApiRef.current?.resetView()}>Reset</button>
+            </div>
           </div>
         </div>
       ) : (
@@ -852,6 +1113,8 @@ export default function CosmosGraph({
           onSelectSutta={onSelectSutta}
           onSelectSection={onSelectSection}
           showSectionLabels={showLabels}
+          leftInset={leftInset}
+          rightInset={rightInset}
         />
       )}
     </section>

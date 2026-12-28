@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "dhamma-atlas-nibbana"
+  },
+  "targets": {
+    "dhamma-atlas-nibbana": {
+      "hosting": {
+        "puredhamma": [
+          "dhamma-atlas-puredhamma"
+        ]
+      }
+    }
+  }
+}

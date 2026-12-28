@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-28T08:23:50.632Z",
+  "source_raw_sha256": "3027c01d6247c696ae8a1e52cacb83f8e741e5e3d92f143893399734cf7884bf",
+  "files": {
+    "core.json": {
+      "bytes": 968904,
+      "sha256": "f079793c8bec0bdca85f62cd74aa5be654ad78260430b834ca28a2496a26bc44"
+    },
+    "essays/shard-00.json": {
+      "bytes": 781413,
+      "sha256": "ea20794f9d56b5d89472d2394d99f2c844a9ff8530d316d0dc56aef1d54c603b",
+      "count": 50
+    },
+    "essays/shard-01.json": {
+      "bytes": 682054,
+      "sha256": "655b4f013118d3cdabdc492e67df66c50d527a64077bea560b60e71357d93b57",
+      "count": 50
+    },
+    "essays/shard-02.json": {
+      "bytes": 816448,
+      "sha256": "346e4bc208ad6899a693a7e0bb2268db8346245b41d91e56474c7ad8ad909a7d",
+      "count": 50
+    },
+    "essays/shard-03.json": {
+      "bytes": 744812,
+      "sha256": "4069d60d7ee226f3e924af3609e209f33a295912be0213fac8535941941a6d0a",
+      "count": 50
+    },
+    "essays/shard-04.json": {
+      "bytes": 789084,
+      "sha256": "97da0673e95965b7afa881f4f89738238401f349fa9f3be954bb79878cfe6566",
+      "count": 50
+    },
+    "essays/shard-05.json": {
+      "bytes": 699471,
+      "sha256": "3825ca888411af07c24d523c9ca48e18b890d3be26766f0b17979ddd34d3e292",
+      "count": 50
+    },
+    "essays/shard-06.json": {
+      "bytes": 772086,
+      "sha256": "4790f4947ab70e9c7aa8f66817cb6a1571ceed60c44060c6aca356c8fd2368bc",
+      "count": 50
+    },
+    "essays/shard-07.json": {
+      "bytes": 865834,
+      "sha256": "c1bd994cdcb11b9089b77af9aca2cde98d63117c88921ebfc867f4b68ace2656",
+      "count": 50
+    },
+    "essays/shard-08.json": {
+      "bytes": 847551,
+      "sha256": "f72da48d9991d7bca13e63244620cf900d9c9a3f2451eea288852cfb99e611ba",
+      "count": 50
+    },
+    "essays/shard-09.json": {
+      "bytes": 715955,
+      "sha256": "0364ed902fc3761956f404d9dfac4587984b2f6f113b870054bcd85573ffef43",
+      "count": 50
+    },
+    "essays/shard-10.json": {
+      "bytes": 760205,
+      "sha256": "4dae6e4471ab29681e389830e6bf5c91be9da49f76a8d13e0edc2065b73a1afc",
+      "count": 50
+    },
+    "essays/shard-11.json": {
+      "bytes": 825357,
+      "sha256": "6e2aa3b67619ea1aaaadb66892beeaa77d87c71c76d94ffcc98e6113559184d6",
+      "count": 50
+    },
+    "essays/shard-12.json": {
+      "bytes": 1530805,
+      "sha256": "3173d83c4614c956335d660c0ad5d779c72af8ebbcf6742b9da01573cbdbab5e",
+      "count": 50
+    },
+    "essays/shard-13.json": {
+      "bytes": 1478957,
+      "sha256": "eb2d30f3bc3326fe8242442cfc4e1dbc3d90246fc1fed13cfd794dc9fb5b3a25",
+      "count": 50
+    },
+    "essays/shard-14.json": {
+      "bytes": 892660,
+      "sha256": "544ebd7928c5f8087fc680cbcc457978e5f55d23de2852d954683a66de665a38",
+      "count": 50
+    },
+    "essays/shard-15.json": {
+      "bytes": 852656,
+      "sha256": "7b41e3e7fc98d46588717115894511ab56a82b904fec9267308efbe5ce3b007c",
+      "count": 50
+    },
+    "essays/shard-16.json": {
+      "bytes": 674097,
+      "sha256": "ac19c1053748959c4a1f7479a7a614e51e22fa931aa82e21b05f1c6f0e94a20c",
+      "count": 50
+    },
+    "essays/shard-17.json": {
+      "bytes": 53746,
+      "sha256": "421ac4f76cd3625e085bf7602f8e1fae19ce3d7d976f2942addaf2cb61e990a5",
+      "count": 5
+    }
+  }
+}

@@ -1,0 +1,2794 @@
+{
+  "schema_version": 1,
+  "tier": "canonical",
+  "source_release": "v153",
+  "source_commit": "7dc74ff92ff167af92b04ea25aba990af03383f0",
+  "source_sha256": "1a844a8473b7b1089caf11830fda8ee5be034b87a9ca83cb97a74ed8c851ff08",
+  "count": 214,
+  "concepts": {
+    "ahirika": {
+      "id": "ahirika",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අහිරික",
+        "si": "පවට ලජ්ජා නැති බව",
+        "en": "Moral shamelessness"
+      },
+      "romanized_aliases": [
+        "ahirika"
+      ]
+    },
+    "akusala": {
+      "id": "akusala",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අකුසල",
+        "si": "අකුසල",
+        "en": "Unwholesome conduct"
+      },
+      "romanized_aliases": [
+        "akusala"
+      ]
+    },
+    "analytical_knowledges": {
+      "id": "analytical_knowledges",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පටිසම්භිදා",
+        "si": "පටිසම්භිදා",
+        "en": "Analytical knowledges (paṭisambhidā)"
+      },
+      "romanized_aliases": [
+        "paṭisambhidā"
+      ]
+    },
+    "anatta": {
+      "id": "anatta",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනත්තා",
+        "si": "අනාත්ම",
+        "en": "Not-self"
+      },
+      "romanized_aliases": [
+        "anattā"
+      ]
+    },
+    "anicca": {
+      "id": "anicca",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනිච්ච",
+        "si": "අනිත්‍ය",
+        "en": "Impermanence"
+      },
+      "romanized_aliases": [
+        "anicca"
+      ]
+    },
+    "anottappa": {
+      "id": "anottappa",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනොත්තප්ප",
+        "si": "පවට බිය නැති බව",
+        "en": "Moral recklessness"
+      },
+      "romanized_aliases": [
+        "anottappa"
+      ]
+    },
+    "appamada": {
+      "id": "appamada",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අප්පමාද",
+        "si": "අප්‍රමාද",
+        "en": "Heedfulness"
+      },
+      "romanized_aliases": [
+        "appamāda"
+      ]
+    },
+    "arahant": {
+      "id": "arahant",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අරහන්ත",
+        "si": "අරහත්",
+        "en": "Arahant"
+      },
+      "romanized_aliases": [
+        "arahanta"
+      ]
+    },
+    "asava": {
+      "id": "asava",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ආසව",
+        "si": "ආස්‍රව",
+        "en": "Taints (āsava)"
+      },
+      "romanized_aliases": [
+        "āsava"
+      ]
+    },
+    "attachment_to_rites": {
+      "id": "attachment_to_rites",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සීලබ්බතපරාමාස",
+        "si": "ශීලව්‍රත පරාමර්ශය",
+        "en": "Clinging to rites and observances"
+      },
+      "romanized_aliases": [
+        "sīlabbataparāmāsa"
+      ]
+    },
+    "avera": {
+      "id": "avera",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අවෙර",
+        "si": "අවෛරය",
+        "en": "Non-hostility"
+      },
+      "romanized_aliases": [
+        "avera"
+      ]
+    },
+    "awakening": {
+      "id": "awakening",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්බොධි",
+        "si": "සම්බෝධිය",
+        "en": "Awakening (sambodhi)"
+      },
+      "romanized_aliases": [
+        "sambodhi"
+      ]
+    },
+    "awakening_factors": {
+      "id": "awakening_factors",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සත්ත බොජ්ඣඞ්ගා",
+        "si": "සත් බොජ්ඣංග",
+        "en": "Seven factors of awakening"
+      },
+      "romanized_aliases": [
+        "satta bojjhaṅgā"
+      ]
+    },
+    "bad_person": {
+      "id": "bad_person",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අසප්පුරිස",
+        "si": "අසත්පුරුෂයා",
+        "en": "Bad person (asappurisa)"
+      },
+      "romanized_aliases": [
+        "asappurisa"
+      ]
+    },
+    "bala": {
+      "id": "bala",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "බාල",
+        "si": "බාල",
+        "en": "Fool"
+      },
+      "romanized_aliases": [
+        "bāla"
+      ]
+    },
+    "bases_of_spiritual_power": {
+      "id": "bases_of_spiritual_power",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඉද්ධිපාද",
+        "si": "ඍද්ධිපාද",
+        "en": "Bases of spiritual power"
+      },
+      "romanized_aliases": [
+        "iddhipāda"
+      ]
+    },
+    "becoming": {
+      "id": "becoming",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "භව",
+        "si": "භවය",
+        "en": "Becoming"
+      },
+      "romanized_aliases": [
+        "bhava"
+      ]
+    },
+    "becoming_taint": {
+      "id": "becoming_taint",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "භවාසව",
+        "si": "භවාස්‍රවය",
+        "en": "Taint of becoming"
+      },
+      "romanized_aliases": [
+        "bhavāsava"
+      ]
+    },
+    "bhikkhu": {
+      "id": "bhikkhu",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "භික්ඛු",
+        "si": "භික්ෂු",
+        "en": "Monk"
+      },
+      "romanized_aliases": [
+        "bhikkhu"
+      ]
+    },
+    "boat": {
+      "id": "boat",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නාවා",
+        "si": "නැව",
+        "en": "Boat image"
+      },
+      "romanized_aliases": [
+        "nāvā"
+      ]
+    },
+    "bodily_good_conduct": {
+      "id": "bodily_good_conduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කායසුචරිත",
+        "si": "කාය සුචරිතය",
+        "en": "Bodily good conduct"
+      },
+      "romanized_aliases": [
+        "kāyasucarita"
+      ]
+    },
+    "bodily_misconduct": {
+      "id": "bodily_misconduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කායදුච්චරිත",
+        "si": "කාය දුශ්චරිතය",
+        "en": "Bodily misconduct"
+      },
+      "romanized_aliases": [
+        "kāyaduccarita"
+      ]
+    },
+    "body_mindfulness": {
+      "id": "body_mindfulness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කායගතාසති",
+        "si": "කායගතාසතිය",
+        "en": "Mindfulness immersed in the body"
+      },
+      "romanized_aliases": [
+        "kāyagatāsati"
+      ]
+    },
+    "brahmavihara": {
+      "id": "brahmavihara",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "බ්‍රහ්මවිහාර",
+        "si": "බ්‍රහ්මවිහාරය",
+        "en": "Divine abidings"
+      },
+      "romanized_aliases": [
+        "brahmavihāra"
+      ]
+    },
+    "buddha": {
+      "id": "buddha",
+      "type": "Person",
+      "tier": "canonical",
+      "names": {
+        "pi": "බුද්ධ",
+        "si": "බුද්ධ",
+        "en": "Buddha"
+      },
+      "romanized_aliases": [
+        "buddha"
+      ]
+    },
+    "calm_meditation": {
+      "id": "calm_meditation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සමථ",
+        "si": "සමථ භාවනාව",
+        "en": "Calm meditation (samatha)"
+      },
+      "romanized_aliases": [
+        "samatha"
+      ]
+    },
+    "cessation_suffering": {
+      "id": "cessation_suffering",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දුක්ඛනිරොධ",
+        "si": "දුක්ඛ නිරෝධය",
+        "en": "Cessation of suffering"
+      },
+      "romanized_aliases": [
+        "dukkhanirodha"
+      ]
+    },
+    "citta": {
+      "id": "citta",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චිත්ත",
+        "si": "සිත",
+        "en": "Mind"
+      },
+      "romanized_aliases": [
+        "citta"
+      ]
+    },
+    "clear_comprehension": {
+      "id": "clear_comprehension",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්පජඤ්ඤ",
+        "si": "සම්පජඤ්ඤය",
+        "en": "Clear comprehension"
+      },
+      "romanized_aliases": [
+        "sampajañña"
+      ]
+    },
+    "clinging": {
+      "id": "clinging",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උපාදාන",
+        "si": "උපාදානය",
+        "en": "Clinging"
+      },
+      "romanized_aliases": [
+        "upādāna"
+      ]
+    },
+    "conceit": {
+      "id": "conceit",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මාන",
+        "si": "මානය",
+        "en": "Conceit"
+      },
+      "romanized_aliases": [
+        "māna"
+      ]
+    },
+    "consciousness": {
+      "id": "consciousness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විඤ්ඤාණ",
+        "si": "විඥානය",
+        "en": "Consciousness"
+      },
+      "romanized_aliases": [
+        "viññāṇa"
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඵස්ස",
+        "si": "ස්පර්ශය",
+        "en": "Contact"
+      },
+      "romanized_aliases": [
+        "phassa"
+      ]
+    },
+    "contentment": {
+      "id": "contentment",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සන්තුට්ඨි",
+        "si": "ලද දැයින් සතුටු වීම",
+        "en": "Contentment"
+      },
+      "romanized_aliases": [
+        "santuṭṭhi"
+      ]
+    },
+    "covetousness": {
+      "id": "covetousness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අභිජ්ඣා",
+        "si": "අභිධ්‍යාව",
+        "en": "Covetousness"
+      },
+      "romanized_aliases": [
+        "abhijjhā"
+      ]
+    },
+    "craving_for_becoming": {
+      "id": "craving_for_becoming",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "භවතණ්හා",
+        "si": "භවතෘෂ්ණාව",
+        "en": "Craving for becoming"
+      },
+      "romanized_aliases": [
+        "bhavataṇhā"
+      ]
+    },
+    "craving_non_becoming": {
+      "id": "craving_non_becoming",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විභවතණ්හා",
+        "si": "විභවතෘෂ්ණාව",
+        "en": "Craving for non-becoming"
+      },
+      "romanized_aliases": [
+        "vibhavataṇhā"
+      ]
+    },
+    "dana": {
+      "id": "dana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දාන",
+        "si": "දාන",
+        "en": "Giving"
+      },
+      "romanized_aliases": [
+        "dāna"
+      ]
+    },
+    "dependent_origination": {
+      "id": "dependent_origination",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පටිච්චසමුප්පාද",
+        "si": "ප්‍රතීත්‍යසමුත්පාදය",
+        "en": "Dependent origination"
+      },
+      "romanized_aliases": [
+        "paṭiccasamuppāda"
+      ]
+    },
+    "determination": {
+      "id": "determination",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අධිට්ඨාන",
+        "si": "අධිෂ්ඨානය",
+        "en": "Determination"
+      },
+      "romanized_aliases": [
+        "adhiṭṭhāna"
+      ]
+    },
+    "dhamma": {
+      "id": "dhamma",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ධම්ම",
+        "si": "ධර්ම",
+        "en": "Dhammas"
+      },
+      "romanized_aliases": [
+        "dhamma"
+      ]
+    },
+    "direct_knowledge": {
+      "id": "direct_knowledge",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අභිඤ්ඤා",
+        "si": "අභිඥා",
+        "en": "Direct knowledge (abhiññā)"
+      },
+      "romanized_aliases": [
+        "abhiññā"
+      ]
+    },
+    "disenchantment": {
+      "id": "disenchantment",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නිබ්බිදා",
+        "si": "නිර්වේදය",
+        "en": "Disenchantment (nibbidā)"
+      },
+      "romanized_aliases": [
+        "nibbidā"
+      ]
+    },
+    "dispassion": {
+      "id": "dispassion",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විරාග",
+        "si": "විරාගය",
+        "en": "Dispassion (virāga)"
+      },
+      "romanized_aliases": [
+        "virāga"
+      ]
+    },
+    "divine": {
+      "id": "divine",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දෙව",
+        "si": "දෙවි",
+        "en": "Deva"
+      },
+      "romanized_aliases": [
+        "deva"
+      ]
+    },
+    "dosa": {
+      "id": "dosa",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දොස",
+        "si": "ද්වේෂ",
+        "en": "Aversion"
+      },
+      "romanized_aliases": [
+        "dosa"
+      ]
+    },
+    "doubt": {
+      "id": "doubt",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කඞ්ඛා",
+        "si": "සැකය",
+        "en": "Doubt"
+      },
+      "romanized_aliases": [
+        "kaṅkhā"
+      ]
+    },
+    "dukkha": {
+      "id": "dukkha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දුක්ඛ",
+        "si": "දුක",
+        "en": "Suffering"
+      },
+      "romanized_aliases": [
+        "dukkha"
+      ]
+    },
+    "eightfold_path": {
+      "id": "eightfold_path",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අරියො අට්ඨඞ්ගිකො මග්ගො",
+        "si": "ආර්ය අෂ්ටාංගික මාර්ගය",
+        "en": "Noble Eightfold Path"
+      },
+      "romanized_aliases": [
+        "ariyo aṭṭhaṅgiko maggo"
+      ]
+    },
+    "elephant": {
+      "id": "elephant",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නාග",
+        "si": "ඇත්",
+        "en": "Elephant image"
+      },
+      "romanized_aliases": [
+        "nāga"
+      ]
+    },
+    "emptiness": {
+      "id": "emptiness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සුඤ්ඤතා",
+        "si": "ශූන්‍යතාව",
+        "en": "Emptiness"
+      },
+      "romanized_aliases": [
+        "suññatā"
+      ]
+    },
+    "ending_taints": {
+      "id": "ending_taints",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ආසවක්ඛය",
+        "si": "ආස්‍රවක්ෂය",
+        "en": "Ending of taints"
+      },
+      "romanized_aliases": [
+        "āsavakkhaya"
+      ]
+    },
+    "energy": {
+      "id": "energy",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විරිය",
+        "si": "වීර්යය",
+        "en": "Energy"
+      },
+      "romanized_aliases": [
+        "viriya",
+        "vīriya"
+      ]
+    },
+    "feeling": {
+      "id": "feeling",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "වෙදනා",
+        "si": "වේදනාව",
+        "en": "Feeling"
+      },
+      "romanized_aliases": [
+        "vedanā"
+      ]
+    },
+    "fetters": {
+      "id": "fetters",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සංයොජන",
+        "si": "සංයෝජන",
+        "en": "Fetters"
+      },
+      "romanized_aliases": [
+        "saṃyojana"
+      ]
+    },
+    "first_jhana": {
+      "id": "first_jhana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඨමජ්ඣාන",
+        "si": "ප්‍රථම ධ්‍යානය",
+        "en": "First absorption (paṭhamajjhāna)"
+      },
+      "romanized_aliases": [
+        "paṭhamajjhāna"
+      ]
+    },
+    "five_aggregates": {
+      "id": "five_aggregates",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්චක්ඛන්ධ",
+        "si": "පඤ්චස්කන්ධ",
+        "en": "Five aggregates"
+      },
+      "romanized_aliases": [
+        "pañcakkhandha"
+      ]
+    },
+    "five_clinging_aggregates": {
+      "id": "five_clinging_aggregates",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්චුපාදානක්ඛන්ධ",
+        "si": "පංච උපාදානස්කන්ධ",
+        "en": "Five aggregates subject to clinging"
+      },
+      "romanized_aliases": [
+        "pañcupādānakkhandha"
+      ]
+    },
+    "five_faculties": {
+      "id": "five_faculties",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්චින්ද්‍රියානි",
+        "si": "පස් ඉඳුරු",
+        "en": "Five spiritual faculties"
+      },
+      "romanized_aliases": [
+        "pañcindriyāni"
+      ]
+    },
+    "five_hindrances": {
+      "id": "five_hindrances",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්චනීවරණ",
+        "si": "පංචනීවරණ",
+        "en": "Five hindrances"
+      },
+      "romanized_aliases": [
+        "pañcanīvaraṇa"
+      ]
+    },
+    "five_powers": {
+      "id": "five_powers",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්චබලානි",
+        "si": "පස් බල",
+        "en": "Five spiritual powers"
+      },
+      "romanized_aliases": [
+        "pañcabalāni"
+      ]
+    },
+    "flood": {
+      "id": "flood",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඔඝ",
+        "si": "ගංවතුර",
+        "en": "Flood image"
+      },
+      "romanized_aliases": [
+        "ogha"
+      ]
+    },
+    "flower": {
+      "id": "flower",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පුප්ඵ",
+        "si": "මල",
+        "en": "Flower image"
+      },
+      "romanized_aliases": [
+        "puppha"
+      ]
+    },
+    "form_lust": {
+      "id": "form_lust",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "රූපරාග",
+        "si": "රූපරාගය",
+        "en": "Lust for form existence (rūparāga)"
+      },
+      "romanized_aliases": [
+        "rūparāga"
+      ]
+    },
+    "formless_lust": {
+      "id": "formless_lust",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අරූපරාග",
+        "si": "අරූපරාගය",
+        "en": "Lust for formless existence (arūparāga)"
+      },
+      "romanized_aliases": [
+        "arūparāga"
+      ]
+    },
+    "fourth_jhana": {
+      "id": "fourth_jhana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චතුත්ථජ්ඣාන",
+        "si": "චතුර්ථ ධ්‍යානය",
+        "en": "Fourth absorption (catutthajjhāna)"
+      },
+      "romanized_aliases": [
+        "catutthajjhāna"
+      ]
+    },
+    "full_understanding": {
+      "id": "full_understanding",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පරිඤ්ඤා",
+        "si": "පරිඥාව",
+        "en": "Full understanding (pariññā)"
+      },
+      "romanized_aliases": [
+        "pariññā"
+      ]
+    },
+    "generosity": {
+      "id": "generosity",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චාග",
+        "si": "ත්‍යාගය",
+        "en": "Generosity and relinquishment"
+      },
+      "romanized_aliases": [
+        "cāga"
+      ]
+    },
+    "good_friendship": {
+      "id": "good_friendship",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කල්‍යාණමිත්තතා",
+        "si": "කල්‍යාණ මිත්‍රත්වය",
+        "en": "Good spiritual companionship"
+      },
+      "romanized_aliases": [
+        "kalyāṇamittatā"
+      ]
+    },
+    "good_person": {
+      "id": "good_person",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සප්පුරිස",
+        "si": "සත්පුරුෂයා",
+        "en": "Good person (sappurisa)"
+      },
+      "romanized_aliases": [
+        "sappurisa"
+      ]
+    },
+    "gratitude": {
+      "id": "gratitude",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කතඤ්ඤුතා",
+        "si": "කළගුණ දන්නා බව",
+        "en": "Gratitude"
+      },
+      "romanized_aliases": [
+        "kataññutā"
+      ]
+    },
+    "heedless": {
+      "id": "heedless",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පමත්තචාරි",
+        "si": "පමා වැ වසන",
+        "en": "Acting heedlessly"
+      },
+      "romanized_aliases": [
+        "pamattacāri"
+      ]
+    },
+    "higher_mind": {
+      "id": "higher_mind",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අධිචිත්ත",
+        "si": "අධිචිත්තය",
+        "en": "Higher mind training"
+      },
+      "romanized_aliases": [
+        "adhicitta"
+      ]
+    },
+    "higher_virtue": {
+      "id": "higher_virtue",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අධිසීල",
+        "si": "අධිශීලය",
+        "en": "Higher virtue"
+      },
+      "romanized_aliases": [
+        "adhisīla"
+      ]
+    },
+    "higher_wisdom_training": {
+      "id": "higher_wisdom_training",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අධිපඤ්ඤාසික්ඛා",
+        "si": "අධිප්‍රඥා ශික්ෂාව",
+        "en": "Higher wisdom training"
+      },
+      "romanized_aliases": [
+        "adhipaññāsikkhā"
+      ]
+    },
+    "hiri": {
+      "id": "hiri",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "හිරි",
+        "si": "හිරිය",
+        "en": "Moral shame (hiri)"
+      },
+      "romanized_aliases": [
+        "hiri"
+      ]
+    },
+    "i_am_conceit": {
+      "id": "i_am_conceit",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අස්මිමාන",
+        "si": "අස්මිමානය",
+        "en": "I Am Conceit"
+      },
+      "romanized_aliases": [
+        "asmimāna"
+      ]
+    },
+    "identity_view": {
+      "id": "identity_view",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සක්කායදිට්ඨි",
+        "si": "සත්කාය දෘෂ්ටිය",
+        "en": "Identity view"
+      },
+      "romanized_aliases": [
+        "sakkāyadiṭṭhi"
+      ]
+    },
+    "ignorance": {
+      "id": "ignorance",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අවිජ්ජා",
+        "si": "අවිද්‍යාව",
+        "en": "Ignorance"
+      },
+      "romanized_aliases": [
+        "avijjā"
+      ]
+    },
+    "ignorance_taint": {
+      "id": "ignorance_taint",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අවිජ්ජාසව",
+        "si": "අවිද්‍යාස්‍රවය",
+        "en": "Taint of ignorance"
+      },
+      "romanized_aliases": [
+        "avijjāsava"
+      ]
+    },
+    "ill_will": {
+      "id": "ill_will",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "බ්‍යාපාද",
+        "si": "ව්‍යාපාදය",
+        "en": "Ill Will"
+      },
+      "romanized_aliases": [
+        "byāpāda",
+        "vyāpāda"
+      ]
+    },
+    "immeasurables": {
+      "id": "immeasurables",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අප්පමඤ්ඤා",
+        "si": "අප්‍රමාණ්‍යය",
+        "en": "Immeasurable states"
+      },
+      "romanized_aliases": [
+        "appamaññā"
+      ]
+    },
+    "infinite_consciousness": {
+      "id": "infinite_consciousness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විඤ්ඤාණඤ්චායතන",
+        "si": "විඤ්ඤාණඤ්චායතනය",
+        "en": "Base of infinite consciousness"
+      },
+      "romanized_aliases": [
+        "viññāṇañcāyatana"
+      ]
+    },
+    "infinite_space": {
+      "id": "infinite_space",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ආකාසානඤ්චායතන",
+        "si": "ආකාසානඤ්චායතනය",
+        "en": "Base of infinite space"
+      },
+      "romanized_aliases": [
+        "ākāsānañcāyatana"
+      ]
+    },
+    "insight": {
+      "id": "insight",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විපස්සනා",
+        "si": "විදර්ශනාව",
+        "en": "Insight (vipassanā)"
+      },
+      "romanized_aliases": [
+        "vipassanā"
+      ]
+    },
+    "investigation_of_dhamma": {
+      "id": "investigation_of_dhamma",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ධම්මවිචය",
+        "si": "ධර්මවිචය",
+        "en": "Investigation of phenomena"
+      },
+      "romanized_aliases": [
+        "dhammavicaya"
+      ]
+    },
+    "issa": {
+      "id": "issa",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඉස්සා",
+        "si": "ඊර්ෂ්‍යා",
+        "en": "Envy"
+      },
+      "romanized_aliases": [
+        "issā"
+      ]
+    },
+    "jara": {
+      "id": "jara",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ජරා",
+        "si": "ජරා",
+        "en": "Ageing"
+      },
+      "romanized_aliases": [
+        "jarā"
+      ]
+    },
+    "jati": {
+      "id": "jati",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ජාති",
+        "si": "ජාති",
+        "en": "Birth"
+      },
+      "romanized_aliases": [
+        "jāti"
+      ]
+    },
+    "jhana": {
+      "id": "jhana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඣාන",
+        "si": "ධ්‍යාන",
+        "en": "Absorption"
+      },
+      "romanized_aliases": [
+        "jhāna"
+      ]
+    },
+    "kamacchanda": {
+      "id": "kamacchanda",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කාමච්ඡන්ද",
+        "si": "කාමච්ඡන්දය",
+        "en": "Sensual desire (hindrance)"
+      },
+      "romanized_aliases": [
+        "kāmacchanda"
+      ]
+    },
+    "kamma": {
+      "id": "kamma",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කම්ම",
+        "si": "කර්ම",
+        "en": "Kamma"
+      },
+      "romanized_aliases": [
+        "kamma"
+      ]
+    },
+    "karuna": {
+      "id": "karuna",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කරුණා",
+        "si": "කරුණාව",
+        "en": "Compassion"
+      },
+      "romanized_aliases": [
+        "karuṇā"
+      ]
+    },
+    "knowledge_vision": {
+      "id": "knowledge_vision",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඤාණදස්සන",
+        "si": "ඥානදර්ශනය",
+        "en": "Knowledge and vision"
+      },
+      "romanized_aliases": [
+        "ñāṇadassana"
+      ]
+    },
+    "kodha": {
+      "id": "kodha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කොධ",
+        "si": "ක්‍රෝධ",
+        "en": "Anger"
+      },
+      "romanized_aliases": [
+        "kodha"
+      ]
+    },
+    "kusala": {
+      "id": "kusala",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කුසල",
+        "si": "කුසල",
+        "en": "Wholesome conduct"
+      },
+      "romanized_aliases": [
+        "kusala"
+      ]
+    },
+    "latent_tendencies": {
+      "id": "latent_tendencies",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනුසය",
+        "si": "අනුශය",
+        "en": "Latent tendencies (anusaya)"
+      },
+      "romanized_aliases": [
+        "anusaya"
+      ]
+    },
+    "learnedness": {
+      "id": "learnedness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "බාහුසච්ච",
+        "si": "බහුශ්‍රැතභාවය",
+        "en": "Much learning"
+      },
+      "romanized_aliases": [
+        "bāhusacca"
+      ]
+    },
+    "liberation_knowledge": {
+      "id": "liberation_knowledge",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විමුත්තිඤාණදස්සන",
+        "si": "විමුක්තිඥානදර්ශනය",
+        "en": "Knowledge and vision of liberation"
+      },
+      "romanized_aliases": [
+        "vimuttiñāṇadassana"
+      ]
+    },
+    "liberation_mind": {
+      "id": "liberation_mind",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චෙතොවිමුත්ති",
+        "si": "චේතෝවිමුක්තිය",
+        "en": "Liberation of mind (cetovimutti)"
+      },
+      "romanized_aliases": [
+        "cetovimutti"
+      ]
+    },
+    "liberation_wisdom": {
+      "id": "liberation_wisdom",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්ඤාවිමුත්ති",
+        "si": "ප්‍රඥාවිමුක්තිය",
+        "en": "Liberation by wisdom (paññāvimutti)"
+      },
+      "romanized_aliases": [
+        "paññāvimutti"
+      ]
+    },
+    "lobha": {
+      "id": "lobha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ලොභ",
+        "si": "ලෝභ",
+        "en": "Greed"
+      },
+      "romanized_aliases": [
+        "lobha"
+      ]
+    },
+    "lotus": {
+      "id": "lotus",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පදුම",
+        "si": "නෙළුම්",
+        "en": "Lotus image"
+      },
+      "romanized_aliases": [
+        "paduma"
+      ]
+    },
+    "lust": {
+      "id": "lust",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "රාග",
+        "si": "රාගය",
+        "en": "Lust"
+      },
+      "romanized_aliases": [
+        "rāga"
+      ]
+    },
+    "magga": {
+      "id": "magga",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මග්ග",
+        "si": "මාර්ග",
+        "en": "Path"
+      },
+      "romanized_aliases": [
+        "magga"
+      ]
+    },
+    "mara": {
+      "id": "mara",
+      "type": "Person",
+      "tier": "canonical",
+      "names": {
+        "pi": "මාර",
+        "si": "මාර",
+        "en": "Māra"
+      },
+      "romanized_aliases": [
+        "māra"
+      ]
+    },
+    "marana": {
+      "id": "marana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මරණ",
+        "si": "මරණ",
+        "en": "Death"
+      },
+      "romanized_aliases": [
+        "maraṇa"
+      ]
+    },
+    "mental_defilements": {
+      "id": "mental_defilements",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උපක්කිලෙස",
+        "si": "උපක්ලේශ",
+        "en": "Mental defilements (upakkilesa)"
+      },
+      "romanized_aliases": [
+        "upakkilesa"
+      ]
+    },
+    "mental_good_conduct": {
+      "id": "mental_good_conduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මනොසුචරිත",
+        "si": "මනෝ සුචරිතය",
+        "en": "Mental good conduct"
+      },
+      "romanized_aliases": [
+        "manosucarita"
+      ]
+    },
+    "mental_misconduct": {
+      "id": "mental_misconduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මනොදුච්චරිත",
+        "si": "මනෝ දුශ්චරිතය",
+        "en": "Mental misconduct"
+      },
+      "romanized_aliases": [
+        "manoduccarita"
+      ]
+    },
+    "mental_proliferation": {
+      "id": "mental_proliferation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පපඤ්ච",
+        "si": "ප්‍රපංචය",
+        "en": "Mental proliferation"
+      },
+      "romanized_aliases": [
+        "papañca"
+      ]
+    },
+    "metta": {
+      "id": "metta",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මෙත්ත",
+        "si": "මෛත්‍රි",
+        "en": "Loving-kindness"
+      },
+      "romanized_aliases": [
+        "metta"
+      ]
+    },
+    "mind_tamed": {
+      "id": "mind_tamed",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චිත්තං දන්තං",
+        "si": "සිත දැමුනේ",
+        "en": "Tamed mind"
+      },
+      "romanized_aliases": [
+        "cittaṃ dantaṃ"
+      ]
+    },
+    "mindfulness_foundations": {
+      "id": "mindfulness_foundations",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සතිපට්ඨාන",
+        "si": "සතිපට්ඨාන",
+        "en": "Foundations of mindfulness"
+      },
+      "romanized_aliases": [
+        "satipaṭṭhāna"
+      ]
+    },
+    "mindfulness_of_breath": {
+      "id": "mindfulness_of_breath",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ආනාපානසති",
+        "si": "ආනාපානසති",
+        "en": "Mindfulness Of Breath"
+      },
+      "romanized_aliases": [
+        "ānāpānasati"
+      ]
+    },
+    "miserliness": {
+      "id": "miserliness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මච්ඡරිය",
+        "si": "මසුරුකම",
+        "en": "Miserliness"
+      },
+      "romanized_aliases": [
+        "macchariya"
+      ]
+    },
+    "moha": {
+      "id": "moha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මොහ",
+        "si": "මෝහ",
+        "en": "Delusion"
+      },
+      "romanized_aliases": [
+        "moha"
+      ]
+    },
+    "monkey": {
+      "id": "monkey",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "වානර",
+        "si": "වඳුර",
+        "en": "Monkey image"
+      },
+      "romanized_aliases": [
+        "vānara"
+      ]
+    },
+    "mudita": {
+      "id": "mudita",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මුදිතා",
+        "si": "මුදිතාව",
+        "en": "Appreciative joy (muditā)"
+      },
+      "romanized_aliases": [
+        "muditā"
+      ]
+    },
+    "name_form": {
+      "id": "name_form",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නාමරූප",
+        "si": "නාමරූප",
+        "en": "Name Form"
+      },
+      "romanized_aliases": [
+        "nāmarūpa"
+      ]
+    },
+    "neither_perception_nor_nonperception": {
+      "id": "neither_perception_nor_nonperception",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නෙවසඤ්ඤානාසඤ්ඤායතන",
+        "si": "නේවසඤ්ඤානාසඤ්ඤායතනය",
+        "en": "Base of neither perception nor non-perception"
+      },
+      "romanized_aliases": [
+        "nevasaññānāsaññāyatana"
+      ]
+    },
+    "nibbana": {
+      "id": "nibbana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නිබ්බාණ",
+        "si": "නිවන්",
+        "en": "Nibbāna"
+      },
+      "romanized_aliases": [
+        "nibbāṇa"
+      ]
+    },
+    "noble_disciple": {
+      "id": "noble_disciple",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අරියසාවක",
+        "si": "ආර්ය ශ්‍රාවකයා",
+        "en": "Noble disciple (ariyasāvaka)"
+      },
+      "romanized_aliases": [
+        "ariyasāvaka"
+      ]
+    },
+    "noble_truths": {
+      "id": "noble_truths",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චත්තාරි අරියසච්චානි",
+        "si": "චතුරාර්ය සත්‍යය",
+        "en": "Four Noble Truths"
+      },
+      "romanized_aliases": [
+        "cattāri ariyasaccāni"
+      ]
+    },
+    "non_covetousness": {
+      "id": "non_covetousness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනභිජ්ඣා",
+        "si": "අනභිධ්‍යාව",
+        "en": "Non-covetousness"
+      },
+      "romanized_aliases": [
+        "anabhijjhā"
+      ]
+    },
+    "non_delusion": {
+      "id": "non_delusion",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අමොහ",
+        "si": "අමෝහය",
+        "en": "Non-delusion"
+      },
+      "romanized_aliases": [
+        "amoha"
+      ]
+    },
+    "non_proliferation": {
+      "id": "non_proliferation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නිප්පපඤ්ච",
+        "si": "ප්‍රපංච රහිත බව",
+        "en": "Freedom from proliferation"
+      },
+      "romanized_aliases": [
+        "nippapañca"
+      ]
+    },
+    "non_returning": {
+      "id": "non_returning",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනාගාමිත්තා",
+        "si": "අනාගාමීත්වය",
+        "en": "Non Returning"
+      },
+      "romanized_aliases": [
+        "anāgāmittā"
+      ]
+    },
+    "nonclinging": {
+      "id": "nonclinging",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනුපාදාන",
+        "si": "උපාදාන රහිත බව",
+        "en": "Non-clinging (anupādāna)"
+      },
+      "romanized_aliases": [
+        "anupādāna"
+      ]
+    },
+    "nothingness_base": {
+      "id": "nothingness_base",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ආකිඤ්චඤ්ඤායතන",
+        "si": "ආකිඤ්චඤ්ඤායතනය",
+        "en": "Base of nothingness"
+      },
+      "romanized_aliases": [
+        "ākiñcaññāyatana"
+      ]
+    },
+    "once_returning": {
+      "id": "once_returning",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සකදාගාමි",
+        "si": "සකෘදාගාමීත්වය",
+        "en": "Once-returning"
+      },
+      "romanized_aliases": [
+        "sakadāgāmi"
+      ]
+    },
+    "origin_suffering": {
+      "id": "origin_suffering",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දුක්ඛසමුදය",
+        "si": "දුක්ඛ සමුදය",
+        "en": "Origin of suffering"
+      },
+      "romanized_aliases": [
+        "dukkhasamudaya"
+      ]
+    },
+    "ottappa": {
+      "id": "ottappa",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඔත්තප්ප",
+        "si": "ඔත්තප්පය",
+        "en": "Moral caution (ottappa)"
+      },
+      "romanized_aliases": [
+        "ottappa"
+      ]
+    },
+    "pamada": {
+      "id": "pamada",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පමාද",
+        "si": "ප්‍රමාද",
+        "en": "Heedlessness"
+      },
+      "romanized_aliases": [
+        "pamāda"
+      ]
+    },
+    "pandita": {
+      "id": "pandita",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පණ්ඩිත",
+        "si": "පණ්ඩිත",
+        "en": "Wise person"
+      },
+      "romanized_aliases": [
+        "paṇḍita"
+      ]
+    },
+    "panna": {
+      "id": "panna",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පඤ්ඤ",
+        "si": "ප්‍රඥා",
+        "en": "Wisdom"
+      },
+      "romanized_aliases": [
+        "pañña"
+      ]
+    },
+    "passaddhi": {
+      "id": "passaddhi",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පස්සද්ධි",
+        "si": "සංහිඳීම",
+        "en": "Tranquillity (passaddhi)"
+      },
+      "romanized_aliases": [
+        "passaddhi"
+      ]
+    },
+    "patience": {
+      "id": "patience",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඛන්ති",
+        "si": "ඉවසීම",
+        "en": "Patience"
+      },
+      "romanized_aliases": [
+        "khanti"
+      ]
+    },
+    "patimokkha": {
+      "id": "patimokkha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පාතිමොක්ඛ",
+        "si": "ප්‍රාතිමෝක්ෂය",
+        "en": "Pātimokkha discipline"
+      },
+      "romanized_aliases": [
+        "pātimokkha"
+      ]
+    },
+    "piti": {
+      "id": "piti",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පීති",
+        "si": "ප්‍රීතිය",
+        "en": "Joy (pīti)"
+      },
+      "romanized_aliases": [
+        "pīti"
+      ]
+    },
+    "punna": {
+      "id": "punna",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පුඤ්ඤ",
+        "si": "පින",
+        "en": "Merit"
+      },
+      "romanized_aliases": [
+        "puñña"
+      ]
+    },
+    "purification": {
+      "id": "purification",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විසුද්ධි",
+        "si": "විශුද්ධිය",
+        "en": "Purification (visuddhi)"
+      },
+      "romanized_aliases": [
+        "visuddhi"
+      ]
+    },
+    "rebirth": {
+      "id": "rebirth",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "පුනබ්භව",
+        "si": "පුනර්භවය",
+        "en": "Renewed becoming (punabbhava)"
+      },
+      "romanized_aliases": [
+        "punabbhava"
+      ]
+    },
+    "recollection_of_peace": {
+      "id": "recollection_of_peace",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උපසමානුස්සති",
+        "si": "උපශමානුස්මෘතිය",
+        "en": "Recollection of peace"
+      },
+      "romanized_aliases": [
+        "upasamānussati"
+      ]
+    },
+    "renunciation": {
+      "id": "renunciation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නෙක්ඛම්ම",
+        "si": "නෛෂ්ක්‍රම්‍යය",
+        "en": "Renunciation (nekkhamma)"
+      },
+      "romanized_aliases": [
+        "nekkhamma"
+      ]
+    },
+    "restlessness": {
+      "id": "restlessness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උද්ධච්ච",
+        "si": "ඖද්ධත්‍යය",
+        "en": "Restlessness"
+      },
+      "romanized_aliases": [
+        "uddhacca"
+      ]
+    },
+    "restlessness_remorse": {
+      "id": "restlessness_remorse",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උද්ධච්චකුක්කුච්ච",
+        "si": "උද්ධච්චකුක්කුච්චය",
+        "en": "Restlessness and remorse"
+      },
+      "romanized_aliases": [
+        "uddhaccakukkucca"
+      ]
+    },
+    "restraint": {
+      "id": "restraint",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සංවර",
+        "si": "සංවරය",
+        "en": "Restraint (saṃvara)"
+      },
+      "romanized_aliases": [
+        "saṃvara"
+      ]
+    },
+    "right_action": {
+      "id": "right_action",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාකම්මන්ත",
+        "si": "සම්‍යක් කර්මාන්තය",
+        "en": "Right action"
+      },
+      "romanized_aliases": [
+        "sammākammanta"
+      ]
+    },
+    "right_concentration": {
+      "id": "right_concentration",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාසමාධි",
+        "si": "සම්‍යක් සමාධිය",
+        "en": "Right concentration"
+      },
+      "romanized_aliases": [
+        "sammāsamādhi"
+      ]
+    },
+    "right_effort": {
+      "id": "right_effort",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාවායාම",
+        "si": "සම්‍යක් ව්‍යායාමය",
+        "en": "Right effort"
+      },
+      "romanized_aliases": [
+        "sammāvāyāma"
+      ]
+    },
+    "right_endeavour": {
+      "id": "right_endeavour",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මප්පධාන",
+        "si": "සම්‍යක් ප්‍රධාන",
+        "en": "Right endeavours"
+      },
+      "romanized_aliases": [
+        "sammappadhāna"
+      ]
+    },
+    "right_intention": {
+      "id": "right_intention",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාසඞ්කප්ප",
+        "si": "සම්මා සංකප්පය",
+        "en": "Right intention"
+      },
+      "romanized_aliases": [
+        "sammāsaṅkappa"
+      ]
+    },
+    "right_knowledge": {
+      "id": "right_knowledge",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාඤාණ",
+        "si": "සම්‍යග් ඥානය",
+        "en": "Right knowledge"
+      },
+      "romanized_aliases": [
+        "sammāñāṇa"
+      ]
+    },
+    "right_liberation": {
+      "id": "right_liberation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාවිමුත්ති",
+        "si": "සම්‍යග් විමුක්තිය",
+        "en": "Right liberation"
+      },
+      "romanized_aliases": [
+        "sammāvimutti"
+      ]
+    },
+    "right_livelihood": {
+      "id": "right_livelihood",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාආජීව",
+        "si": "සම්‍යගාජීවය",
+        "en": "Right livelihood"
+      },
+      "romanized_aliases": [
+        "sammāājīva"
+      ]
+    },
+    "right_mindfulness": {
+      "id": "right_mindfulness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාසති",
+        "si": "සම්‍යක් ස්මෘතිය",
+        "en": "Right mindfulness"
+      },
+      "romanized_aliases": [
+        "sammāsati"
+      ]
+    },
+    "right_speech": {
+      "id": "right_speech",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාවාචා",
+        "si": "සම්මා වාචාව",
+        "en": "Right speech"
+      },
+      "romanized_aliases": [
+        "sammāvācā"
+      ]
+    },
+    "right_view": {
+      "id": "right_view",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සම්මාදිට්ඨි",
+        "si": "සම්මා දිට්ඨිය",
+        "en": "Right view"
+      },
+      "romanized_aliases": [
+        "sammādiṭṭhi"
+      ]
+    },
+    "river": {
+      "id": "river",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නදී",
+        "si": "ගඟ",
+        "en": "River image"
+      },
+      "romanized_aliases": [
+        "nadī"
+      ]
+    },
+    "rupa": {
+      "id": "rupa",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "රූප",
+        "si": "රූපය",
+        "en": "Form (rūpa)"
+      },
+      "romanized_aliases": [
+        "rūpa"
+      ]
+    },
+    "sacca": {
+      "id": "sacca",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සච්ච",
+        "si": "සත්‍ය",
+        "en": "Truth"
+      },
+      "romanized_aliases": [
+        "sacca"
+      ]
+    },
+    "saddha": {
+      "id": "saddha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සද්ධා",
+        "si": "ශ්‍රද්ධා",
+        "en": "Confidence"
+      },
+      "romanized_aliases": [
+        "saddhā"
+      ]
+    },
+    "samadhi": {
+      "id": "samadhi",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සමාධි",
+        "si": "සමාධි",
+        "en": "Concentration"
+      },
+      "romanized_aliases": [
+        "samādhi"
+      ]
+    },
+    "samsara": {
+      "id": "samsara",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සංසාර",
+        "si": "සංසාර",
+        "en": "Round of rebirth"
+      },
+      "romanized_aliases": [
+        "saṃsāra"
+      ]
+    },
+    "sangha": {
+      "id": "sangha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සඞ්ඝ",
+        "si": "සංඝ",
+        "en": "Saṅgha"
+      },
+      "romanized_aliases": [
+        "saṅgha"
+      ]
+    },
+    "sankhara": {
+      "id": "sankhara",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සඞ්ඛාරා",
+        "si": "සංස්කාර",
+        "en": "Conditioned formations"
+      },
+      "romanized_aliases": [
+        "saṅkhārā"
+      ]
+    },
+    "sanna": {
+      "id": "sanna",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සඤ්ඤා",
+        "si": "සංඥාව",
+        "en": "Perception / recognition"
+      },
+      "romanized_aliases": [
+        "saññā"
+      ]
+    },
+    "sati": {
+      "id": "sati",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සති",
+        "si": "සිහිය",
+        "en": "Mindfulness"
+      },
+      "romanized_aliases": [
+        "sati"
+      ]
+    },
+    "seclusion": {
+      "id": "seclusion",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විවෙක",
+        "si": "විවේකය",
+        "en": "Seclusion"
+      },
+      "romanized_aliases": [
+        "viveka"
+      ]
+    },
+    "second_jhana": {
+      "id": "second_jhana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "දුතියජ්ඣාන",
+        "si": "ද්විතීය ධ්‍යානය",
+        "en": "Second absorption (dutiyajjhāna)"
+      },
+      "romanized_aliases": [
+        "dutiyajjhāna"
+      ]
+    },
+    "sense_bases": {
+      "id": "sense_bases",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සළායතන",
+        "si": "ෂඩායතන",
+        "en": "Sense Bases"
+      },
+      "romanized_aliases": [
+        "saḷāyatana"
+      ]
+    },
+    "sensual_craving": {
+      "id": "sensual_craving",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කාමතණ්හා",
+        "si": "කාමතෘෂ්ණාව",
+        "en": "Craving for sensual pleasures"
+      },
+      "romanized_aliases": [
+        "kāmataṇhā"
+      ]
+    },
+    "sensual_lust": {
+      "id": "sensual_lust",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කාමරාග",
+        "si": "කාමරාගය",
+        "en": "Sensual lust"
+      },
+      "romanized_aliases": [
+        "kāmarāga"
+      ]
+    },
+    "sensual_taint": {
+      "id": "sensual_taint",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කාමාසව",
+        "si": "කාමාස්‍රවය",
+        "en": "Taint of sensuality"
+      },
+      "romanized_aliases": [
+        "kāmāsava"
+      ]
+    },
+    "shadow": {
+      "id": "shadow",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ඡායා",
+        "si": "සෙවණ",
+        "en": "Shadow image"
+      },
+      "romanized_aliases": [
+        "chāyā"
+      ]
+    },
+    "signlessness": {
+      "id": "signlessness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනිමිත්ත",
+        "si": "අනිමිත්තය",
+        "en": "Signlessness"
+      },
+      "romanized_aliases": [
+        "animitta"
+      ]
+    },
+    "sila": {
+      "id": "sila",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සීල",
+        "si": "සීල",
+        "en": "Virtue"
+      },
+      "romanized_aliases": [
+        "sīla"
+      ]
+    },
+    "sleep": {
+      "id": "sleep",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "නිද්දා",
+        "si": "නිද",
+        "en": "Sleep image"
+      },
+      "romanized_aliases": [
+        "niddā"
+      ]
+    },
+    "sloth_torpor": {
+      "id": "sloth_torpor",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "ථීනමිද්ධ",
+        "si": "ථීනමිද්ධය",
+        "en": "Sloth and torpor"
+      },
+      "romanized_aliases": [
+        "thīnamiddha"
+      ]
+    },
+    "spiritual_urgency": {
+      "id": "spiritual_urgency",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සංවෙග",
+        "si": "සංවේගය",
+        "en": "Spiritual urgency"
+      },
+      "romanized_aliases": [
+        "saṃvega"
+      ]
+    },
+    "stream_entry": {
+      "id": "stream_entry",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සොතාපත්ති",
+        "si": "සෝවාන් වීම",
+        "en": "Stream-entry"
+      },
+      "romanized_aliases": [
+        "sotāpatti"
+      ]
+    },
+    "sukha": {
+      "id": "sukha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සුඛ",
+        "si": "සුව",
+        "en": "Happiness"
+      },
+      "romanized_aliases": [
+        "sukha"
+      ]
+    },
+    "taintless": {
+      "id": "taintless",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අනාසව",
+        "si": "ආස්‍රව රහිත බව",
+        "en": "Freedom from taints (anāsava)"
+      },
+      "romanized_aliases": [
+        "anāsava"
+      ]
+    },
+    "tanha": {
+      "id": "tanha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "තණ්හ",
+        "si": "තණ්හා",
+        "en": "Craving"
+      },
+      "romanized_aliases": [
+        "taṇha"
+      ]
+    },
+    "tanha_ending": {
+      "id": "tanha_ending",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "තණ්හක්ඛය",
+        "si": "තෘෂ්ණාක්ෂය",
+        "en": "Ending of craving"
+      },
+      "romanized_aliases": [
+        "taṇhakkhaya"
+      ]
+    },
+    "third_jhana": {
+      "id": "third_jhana",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "තතියජ්ඣාන",
+        "si": "තෘතීය ධ්‍යානය",
+        "en": "Third absorption (tatiyajjhāna)"
+      },
+      "romanized_aliases": [
+        "tatiyajjhāna"
+      ]
+    },
+    "training": {
+      "id": "training",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "යොග",
+        "si": "යෙදීමෙන්",
+        "en": "Meditative application"
+      },
+      "romanized_aliases": [
+        "yoga"
+      ]
+    },
+    "training_precepts": {
+      "id": "training_precepts",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සික්ඛාපද",
+        "si": "ශික්ෂාපද",
+        "en": "Training precepts"
+      },
+      "romanized_aliases": [
+        "sikkhāpada"
+      ]
+    },
+    "tree": {
+      "id": "tree",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "රුක්ඛ",
+        "si": "රුක",
+        "en": "Tree image"
+      },
+      "romanized_aliases": [
+        "rukkha"
+      ]
+    },
+    "true_teaching": {
+      "id": "true_teaching",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "සද්ධම්ම",
+        "si": "සද්ධර්මය",
+        "en": "True teaching (saddhamma)"
+      },
+      "romanized_aliases": [
+        "saddhamma"
+      ]
+    },
+    "unconditioned": {
+      "id": "unconditioned",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අසඞ්ඛත",
+        "si": "අසංස්කෘතය",
+        "en": "Unconditioned"
+      },
+      "romanized_aliases": [
+        "asaṅkhata"
+      ]
+    },
+    "unwholesome_roots": {
+      "id": "unwholesome_roots",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අකුසලමූල",
+        "si": "අකුසල මූල",
+        "en": "Unwholesome roots"
+      },
+      "romanized_aliases": [
+        "akusalamūla"
+      ]
+    },
+    "unwise_attention": {
+      "id": "unwise_attention",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "අයොනිසො මනසිකාර",
+        "si": "අයෝනිසෝ මනසිකාරය",
+        "en": "Unwise attention"
+      },
+      "romanized_aliases": [
+        "ayoniso manasikāra"
+      ]
+    },
+    "upekkha": {
+      "id": "upekkha",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උපෙක්ඛා",
+        "si": "උපේක්ෂාව",
+        "en": "Equanimity"
+      },
+      "romanized_aliases": [
+        "upekkhā"
+      ]
+    },
+    "uposatha_observance": {
+      "id": "uposatha_observance",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "උපොසථ",
+        "si": "පෙහෙවස්",
+        "en": "Uposatha observance"
+      },
+      "romanized_aliases": [
+        "uposatha"
+      ]
+    },
+    "vera": {
+      "id": "vera",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "වෙර",
+        "si": "වෛරය",
+        "en": "Hostility"
+      },
+      "romanized_aliases": [
+        "vera"
+      ]
+    },
+    "verbal_good_conduct": {
+      "id": "verbal_good_conduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "වචීසුචරිත",
+        "si": "වාග් සුචරිතය",
+        "en": "Verbal good conduct"
+      },
+      "romanized_aliases": [
+        "vacīsucarita"
+      ]
+    },
+    "verbal_misconduct": {
+      "id": "verbal_misconduct",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "වචීදුච්චරිත",
+        "si": "වාග් දුශ්චරිතය",
+        "en": "Verbal misconduct"
+      },
+      "romanized_aliases": [
+        "vacīduccarita"
+      ]
+    },
+    "vimutti": {
+      "id": "vimutti",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "විමුත්ති",
+        "si": "විමුක්තිය",
+        "en": "Liberation (vimutti)"
+      },
+      "romanized_aliases": [
+        "vimutti"
+      ]
+    },
+    "volition": {
+      "id": "volition",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චෙතනා",
+        "si": "චේතනාව",
+        "en": "Volition (cetanā)"
+      },
+      "romanized_aliases": [
+        "cetanā"
+      ]
+    },
+    "wheel": {
+      "id": "wheel",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "චක්ක",
+        "si": "රෝද",
+        "en": "Wheel image"
+      },
+      "romanized_aliases": [
+        "cakka"
+      ]
+    },
+    "wholesome_roots": {
+      "id": "wholesome_roots",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "කුසලමූල",
+        "si": "කුසල මූල",
+        "en": "Wholesome roots"
+      },
+      "romanized_aliases": [
+        "kusalamūla"
+      ]
+    },
+    "wise_attention": {
+      "id": "wise_attention",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "යොනිසො මනසිකාර",
+        "si": "යෝනිසෝ මනසිකාරය",
+        "en": "Wise attention"
+      },
+      "romanized_aliases": [
+        "yoniso manasikāra"
+      ]
+    },
+    "wrong_action": {
+      "id": "wrong_action",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාකම්මන්ත",
+        "si": "මිථ්‍යා කර්මාන්තය",
+        "en": "Wrong action"
+      },
+      "romanized_aliases": [
+        "micchākammanta"
+      ]
+    },
+    "wrong_concentration": {
+      "id": "wrong_concentration",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාසමාධි",
+        "si": "මිථ්‍යා සමාධිය",
+        "en": "Wrong concentration"
+      },
+      "romanized_aliases": [
+        "micchāsamādhi"
+      ]
+    },
+    "wrong_effort": {
+      "id": "wrong_effort",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාවායාම",
+        "si": "මිථ්‍යා ව්‍යායාමය",
+        "en": "Wrong effort"
+      },
+      "romanized_aliases": [
+        "micchāvāyāma"
+      ]
+    },
+    "wrong_intention": {
+      "id": "wrong_intention",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාසඞ්කප්ප",
+        "si": "මිථ්‍යා සංකල්පය",
+        "en": "Wrong intention"
+      },
+      "romanized_aliases": [
+        "micchāsaṅkappa"
+      ]
+    },
+    "wrong_knowledge": {
+      "id": "wrong_knowledge",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාඤාණ",
+        "si": "මිථ්‍යා ඥානය",
+        "en": "Wrong knowledge"
+      },
+      "romanized_aliases": [
+        "micchāñāṇa"
+      ]
+    },
+    "wrong_liberation": {
+      "id": "wrong_liberation",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාවිමුත්ති",
+        "si": "මිථ්‍යා විමුක්තිය",
+        "en": "Wrong liberation"
+      },
+      "romanized_aliases": [
+        "micchāvimutti"
+      ]
+    },
+    "wrong_livelihood": {
+      "id": "wrong_livelihood",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාආජීව",
+        "si": "මිථ්‍යා ආජීවය",
+        "en": "Wrong livelihood"
+      },
+      "romanized_aliases": [
+        "micchāājīva"
+      ]
+    },
+    "wrong_mindfulness": {
+      "id": "wrong_mindfulness",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාසති",
+        "si": "මිථ්‍යා ස්මෘතිය",
+        "en": "Wrong mindfulness"
+      },
+      "romanized_aliases": [
+        "micchāsati"
+      ]
+    },
+    "wrong_speech": {
+      "id": "wrong_speech",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාවාචා",
+        "si": "මිථ්‍යා වචනය",
+        "en": "Wrong speech"
+      },
+      "romanized_aliases": [
+        "micchāvācā"
+      ]
+    },
+    "wrong_view": {
+      "id": "wrong_view",
+      "type": "Concept",
+      "tier": "canonical",
+      "names": {
+        "pi": "මිච්ඡාදිට්ඨි",
+        "si": "මිථ්‍යා දෘෂ්ටිය",
+        "en": "Wrong view"
+      },
+      "romanized_aliases": [
+        "micchādiṭṭhi"
+      ]
+    }
+  }
+}

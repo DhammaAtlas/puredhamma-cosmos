@@ -1,0 +1,15 @@
+{
+  "name": "puredhamma-cosmos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D/2D knowledge cosmos and reader for PureDhamma.net English essays, aligned with DhammaAtlas.",
+  "scripts": {
+    "scrape": "node scripts/scrape-puredhamma.mjs",
+    "build:data": "node scripts/build-cosmos.mjs",
+    "verify:data": "node scripts/verify-cosmos.mjs",
+    "test": "node --test tests/*.test.mjs web/src/*.test.mjs",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build"
+  }
+}

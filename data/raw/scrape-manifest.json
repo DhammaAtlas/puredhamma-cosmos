@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source_site": "https://puredhamma.net/",
+  "api_endpoint": "https://puredhamma.net/wp-json/wp/v2/pages",
+  "scraped_at_utc": "2026-12-28T08:20:55.291Z",
+  "completed_at_utc": "2026-12-28T08:21:33.694Z",
+  "expected_total": 855,
+  "fetched_count": 855,
+  "total_api_batches": 9,
+  "pages_file": "pages.json",
+  "pages_sha256": "3027c01d6247c696ae8a1e52cacb83f8e741e5e3d92f143893399734cf7884bf",
+  "pages_bytes": 17943186,
+  "approval_note": "Approved by site/project owner for PureDhamma Cosmos archival and reader display."
+}

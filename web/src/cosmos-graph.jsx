@@ -222,21 +222,34 @@ function Cosmos2D({
             );
           })}
 
-          {/* Selected essay caption */}
+          {/* Selected essay orbital ring + caption */}
           {selectedProj && (
-            <text
-              x={selectedProj.x}
-              y={selectedProj.y + 24}
-              textAnchor="middle"
-              fontSize={12}
-              fontWeight={650}
-              fill="#fff3cc"
-              style={{ pointerEvents: 'none', textShadow: '0 2px 6px #000, 0 0 12px #000' }}
-            >
-              {selectedProj.essay.title.length > 46
-                ? selectedProj.essay.title.slice(0, 44) + '…'
-                : selectedProj.essay.title}
-            </text>
+            <g style={{ pointerEvents: 'none' }}>
+              <circle
+                cx={selectedProj.x}
+                cy={selectedProj.y}
+                r={58}
+                fill="none"
+                stroke="#f5df9f"
+                strokeOpacity={0.32}
+                strokeWidth={1}
+                strokeDasharray="3 4"
+              />
+              <text
+                x={selectedProj.x}
+                y={selectedProj.y + 24}
+                textAnchor="middle"
+                fontFamily="Cormorant Garamond, Georgia, serif"
+                fontSize={15}
+                fontWeight={700}
+                fill="#f5df9f"
+                style={{ textShadow: '0 2px 6px #000, 0 0 12px #000' }}
+              >
+                {selectedProj.essay.title.length > 46
+                  ? selectedProj.essay.title.slice(0, 44) + '…'
+                  : selectedProj.essay.title}
+              </text>
+            </g>
           )}
 
           {/* Orbital concept & sutta satellites */}
@@ -341,9 +354,11 @@ function Cosmos2D({
         </div>
         <div className="cosmos-camera-bar">
           <button type="button" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(2)))} aria-label="Zoom out">−</button>
+          <span className="zoom-readout">{Math.round(zoom * 100)}%</span>
           <button type="button" onClick={() => setZoom((z) => Math.min(3.5, +(z + 0.2).toFixed(2)))} aria-label="Zoom in">+</button>
+          <span className="hud-sep" aria-hidden="true">|</span>
           <button type="button" onClick={() => setYaw((y) => y + 0.45)} aria-label="Rotate map">↻</button>
-          <button type="button" onClick={() => { setZoom(1.08); setPan({ x: 0, y: 0 }); setYaw(0.45); }}>Reset</button>
+          <button type="button" onClick={() => { setZoom(1.08); setPan({ x: 0, y: 0 }); setYaw(0.45); }}>Reset Orbit</button>
         </div>
       </div>
     </div>
@@ -373,6 +388,7 @@ export default function CosmosGraph({
 
   const [webglFailed, setWebglFailed] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
+  const [zoomPct, setZoomPct] = useState(100);
   const [hoverInfo, setHoverInfo] = useState(null);
 
   const filteredIds = useMemo(
@@ -731,6 +747,7 @@ export default function CosmosGraph({
     const onWheel = (e) => {
       e.preventDefault();
       orbit.goalDistance = Math.max(8, Math.min(48, orbit.goalDistance + (e.deltaY > 0 ? 2.4 : -2.4)));
+      setZoomPct(Math.round((27 / orbit.goalDistance) * 100));
     };
 
     const dom = renderer.domElement;
@@ -878,9 +895,20 @@ export default function CosmosGraph({
           dynamicGroup.add(flowPoints);
         }
 
-        // Orbital concept & sutta satellites
+        // Orbital concept & sutta satellites + golden selection orbital ring
         if (selId && core.essayById.has(selId) && neigh.satellites.length) {
           const selPos = new THREE.Vector3(...core.essayById.get(selId).pos);
+          const orbitRingGeo = new THREE.TorusGeometry(3.05, 0.014, 8, 96);
+          const orbitRingMat = new THREE.MeshBasicMaterial({
+            color: 0xf5df9f,
+            transparent: true,
+            opacity: 0.34,
+          });
+          const orbitRing = new THREE.Mesh(orbitRingGeo, orbitRingMat);
+          orbitRing.position.copy(selPos);
+          orbitRing.rotation.x = Math.PI / 2;
+          dynamicGroup.add(orbitRing);
+
           const spokePts = [];
           for (const sat of neigh.satellites) {
             const geo =
@@ -903,6 +931,7 @@ export default function CosmosGraph({
 
           orbit.goalTarget.copy(selPos);
           orbit.goalDistance = Math.min(orbit.goalDistance, 16.5);
+          setZoomPct(Math.round((27 / orbit.goalDistance) * 100));
         } else if (isFiltering && filtSet.size > 0 && filtSet.size < core.essays.length) {
           const centroid = new THREE.Vector3();
           let n = 0;
@@ -926,9 +955,11 @@ export default function CosmosGraph({
         orbit.goalDistance = 27;
         orbit.yaw = 0.45;
         orbit.pitch = 0.32;
+        setZoomPct(100);
       },
       zoomBy(delta) {
         orbit.goalDistance = Math.max(8, Math.min(48, orbit.goalDistance + delta));
+        setZoomPct(Math.round((27 / orbit.goalDistance) * 100));
       },
     };
     sceneApiRef.current = api;
@@ -1085,21 +1116,22 @@ export default function CosmosGraph({
                 </>
               ) : (
                 <div className="cosmos-legend-inline">
-                  <span className="legend-dot outbound">Outbound</span>
-                  <span className="legend-dot inbound">Inbound</span>
-                  <span className="legend-dot concept">Pāli concept</span>
-                  <span className="legend-dot sutta">Sutta</span>
+                  <span className="legend-dot outbound">Essay Stars / Outbound</span>
+                  <span className="legend-dot concept">Pāli Concepts / Inbound</span>
+                  <span className="legend-dot sutta">Tipiṭaka Suttas</span>
                 </div>
               )}
             </div>
 
             <div className="cosmos-camera-bar">
               <button type="button" onClick={() => sceneApiRef.current?.zoomBy(4)} aria-label="Zoom out">−</button>
+              <span className="zoom-readout">{zoomPct}%</span>
               <button type="button" onClick={() => sceneApiRef.current?.zoomBy(-4)} aria-label="Zoom in">+</button>
+              <span className="hud-sep" aria-hidden="true">|</span>
               <button type="button" aria-pressed={autoRotate} onClick={() => setAutoRotate((v) => !v)}>
                 {autoRotate ? 'Pause' : 'Orbit'}
               </button>
-              <button type="button" onClick={() => sceneApiRef.current?.resetView()}>Reset</button>
+              <button type="button" onClick={() => sceneApiRef.current?.resetView()}>Reset Orbit</button>
             </div>
           </div>
         </div>

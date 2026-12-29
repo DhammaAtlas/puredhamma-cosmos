@@ -238,23 +238,24 @@ function App() {
         />
       )}
 
-      {/* Floating Glass Masthead */}
+      {/* Floating Glass Masthead (Stitch Variant 1 — Celestial Observatory) */}
       <header className="masthead">
         <div className="masthead-brand">
           <a href="https://dhamma-atlas-nibbana.web.app/" className="portal-pill" title="Back to DhammaAtlas Portal">
             ☸ DhammaAtlas
           </a>
+          <span className="brand-divider" aria-hidden="true" />
           <div className="brand-titles">
             <h1>PureDhamma Cosmos</h1>
             {core && (
               <p className="brand-stats" aria-label="Corpus metrics">
                 <span><strong>{core.stats.essays.toLocaleString()}</strong> essays</span>
                 <span>·</span>
-                <span><strong>{core.stats.internal_links.toLocaleString()}</strong> links</span>
+                <span><strong>{core.stats.internal_links.toLocaleString()}</strong> cross-links</span>
                 <span>·</span>
-                <span><strong>{core.stats.concepts_matched}</strong> concepts</span>
+                <span><strong>{core.stats.concepts_matched}</strong> Pāli concepts</span>
                 <span>·</span>
-                <span><strong>{core.stats.suttas_cited}</strong> suttas</span>
+                <span><strong>{core.stats.suttas_cited}</strong> Suttas</span>
               </p>
             )}
           </div>
@@ -268,7 +269,7 @@ function App() {
         >
           <span className="cmd-icon" aria-hidden="true">⌕</span>
           <span className="cmd-placeholder">
-            Search 855 essays, Pāli terms (saññā), or Suttas (SN 56.11)…
+            Search Pāli or Sutta (saññā, gandhabba, SN 56.11)…
           </span>
           <kbd>⌘K</kbd>
         </button>

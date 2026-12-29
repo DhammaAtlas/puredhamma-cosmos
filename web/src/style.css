@@ -164,8 +164,11 @@ a:focus-visible {
   background: rgba(48, 36, 20, 0.95);
   border-color: var(--gold);
   color: #fff4d2;
-  font-weight: 650;
-  max-width: 280px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  max-width: 300px;
   z-index: 4;
 }
 
@@ -228,6 +231,13 @@ a:focus-visible {
 
 .portal-pill:hover {
   background: rgba(217, 182, 108, 0.22);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  flex-shrink: 0;
 }
 
 .brand-titles {
@@ -305,17 +315,46 @@ a:focus-visible {
   color: var(--muted);
 }
 
-/* Masthead Controls */
+/* Masthead Controls (Variant 1 unified pill + gold Reader accent) */
 .masthead-actions {
   display: flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.3rem;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(14, 11, 9, 0.72);
+  border: 1px solid var(--line);
 }
 
 .masthead-actions button {
-  font-size: 0.8rem;
-  padding: 0.36rem 0.62rem;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.58rem;
   white-space: nowrap;
+  border-color: transparent;
+  background: transparent;
+}
+
+.masthead-actions button:hover:not(:disabled) {
+  background: rgba(48, 40, 30, 0.85);
+}
+
+.masthead-actions .btn-reader-toggle[aria-pressed='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #16110a;
+  font-weight: 600;
+}
+
+.zoom-readout {
+  font-size: 0.73rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  padding: 0 0.22rem;
+}
+
+.hud-sep {
+  color: var(--line-strong);
+  margin: 0 0.1rem;
 }
 
 .segmented {
@@ -993,6 +1032,14 @@ a:focus-visible {
   color: #664e34;
 }
 
+.reader-taxonomy-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+  margin: 0.85rem 0 0.95rem;
+}
+
 .reader-taxonomy {
   display: flex;
   flex-direction: column;
@@ -1004,7 +1051,15 @@ a:focus-visible {
   border: 1px solid var(--line);
 }
 
-.reader-drawer.paper .reader-taxonomy {
+.reader-drawer.paper .reader-taxonomy-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.36rem;
+  margin: 0.85rem 0 0.95rem;
+}
+
+.reader-taxonomy {
   background: #f0e2c3;
   border-color: #cbb082;
 }
@@ -1188,8 +1243,36 @@ a:focus-visible {
   padding-top: 1rem;
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 0.85rem;
+}
+
+.conn-card {
+  padding: 0.72rem;
+  border-radius: 10px;
+  background: rgba(16, 13, 10, 0.65);
+  border: 1px solid var(--line);
+}
+
+.reader-drawer.paper .conn-card {
+  background: #f0e1c2;
+  border-color: #cbb082;
+}
+
+.conn-card.outbound h3 {
+  color: var(--gold);
+}
+
+.conn-card.inbound h3 {
+  color: var(--teal);
+}
+
+.reader-drawer.paper .conn-card.outbound h3 {
+  color: #7c4810;
+}
+
+.reader-drawer.paper .conn-card.inbound h3 {
+  color: #1c5b48;
 }
 
 .reader-drawer.paper .reader-connections {

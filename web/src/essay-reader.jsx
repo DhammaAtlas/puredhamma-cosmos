@@ -170,58 +170,47 @@ export default function EssayReader({
             </header>
 
             {(essayMeta.concepts.length > 0 || essayMeta.suttas.length > 0) && (
-              <div className="reader-taxonomy">
-                {essayMeta.concepts.length > 0 && (
-                  <div className="chip-row">
-                    <span className="chip-label">Pāli concepts</span>
-                    {essayMeta.concepts.slice(0, 8).map((cId) => {
-                      const c = core.conceptById.get(cId);
-                      if (!c) return null;
-                      return (
-                        <button
-                          key={cId}
-                          type="button"
-                          className="chip concept"
-                          title={`${c.pali} — ${c.en} (click to filter Cosmos)`}
-                          onClick={() => onSelectConcept?.(cId)}
-                        >
-                          {c.pali}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {essayMeta.suttas.length > 0 && (
-                  <div className="chip-row">
-                    <span className="chip-label">Tipiṭaka Suttas</span>
-                    {essayMeta.suttas.map((sId) => {
-                      const s = core.suttaById.get(sId);
-                      if (!s) return null;
-                      return (
-                        <span key={sId} className="sutta-chip-group">
-                          <button
-                            type="button"
-                            className="chip sutta"
-                            title={`Filter Cosmos essays citing ${s.label}`}
-                            onClick={() => onSelectSutta?.(sId)}
-                          >
-                            {s.label}
-                          </button>
-                          <a
-                            href={s.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="chip-ext"
-                            title={`Open ${s.label} on SuttaCentral`}
-                          >
-                            ↗
-                          </a>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
+              <div className="reader-taxonomy-inline" aria-label="Pāli concepts and Tipiṭaka Suttas">
+                {essayMeta.concepts.slice(0, 7).map((cId) => {
+                  const c = core.conceptById.get(cId);
+                  if (!c) return null;
+                  return (
+                    <button
+                      key={cId}
+                      type="button"
+                      className="chip concept"
+                      title={`${c.pali} — ${c.en} (click to filter Cosmos)`}
+                      onClick={() => onSelectConcept?.(cId)}
+                    >
+                      ◆ {c.pali}
+                    </button>
+                  );
+                })}
+                {essayMeta.suttas.map((sId) => {
+                  const s = core.suttaById.get(sId);
+                  if (!s) return null;
+                  return (
+                    <span key={sId} className="sutta-chip-group">
+                      <button
+                        type="button"
+                        className="chip sutta"
+                        title={`Filter Cosmos essays citing ${s.label}`}
+                        onClick={() => onSelectSutta?.(sId)}
+                      >
+                        {s.label}
+                      </button>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="chip-ext"
+                        title={`Open ${s.label} on SuttaCentral`}
+                      >
+                        ↗
+                      </a>
+                    </span>
+                  );
+                })}
               </div>
             )}
 
@@ -266,8 +255,8 @@ export default function EssayReader({
 
                 <footer className="reader-connections">
                   {fullEssay.outbound_ids?.length > 0 && (
-                    <section>
-                      <h3>Referenced in this essay ({fullEssay.outbound_ids.length})</h3>
+                    <section className="conn-card outbound">
+                      <h3>Outbound Citations ({fullEssay.outbound_ids.length})</h3>
                       <ul>
                         {fullEssay.outbound_ids.map((id) => {
                           const target = core.essayById.get(id);
@@ -275,7 +264,7 @@ export default function EssayReader({
                           return (
                             <li key={id}>
                               <button type="button" onClick={() => onSelectEssay?.(id)}>
-                                {target.title}
+                                → {target.title}
                               </button>
                             </li>
                           );
@@ -285,8 +274,8 @@ export default function EssayReader({
                   )}
 
                   {fullEssay.inbound_ids?.length > 0 && (
-                    <section>
-                      <h3>Essays referencing this page ({fullEssay.inbound_ids.length})</h3>
+                    <section className="conn-card inbound">
+                      <h3>Inbound Citations ({fullEssay.inbound_ids.length})</h3>
                       <ul>
                         {fullEssay.inbound_ids.slice(0, 24).map((id) => {
                           const src = core.essayById.get(id);
@@ -294,7 +283,7 @@ export default function EssayReader({
                           return (
                             <li key={id}>
                               <button type="button" onClick={() => onSelectEssay?.(id)}>
-                                {src.title}
+                                ← {src.title}
                               </button>
                             </li>
                           );

@@ -1,10 +1,11 @@
 # PureDhamma Cosmos
 
-**An interactive 3D/2D knowledge cosmos and full scholarly reader for [PureDhamma.net](https://puredhamma.net/) English essays**, built in the [DhammaAtlas](https://dhamma-atlas-nibbana.web.app/) ecosystem.
+**An interactive 3D/2D knowledge cosmos and full scholarly reader for [PureDhamma.net](https://puredhamma.net/) English essays**, built in the [DhammaAtlas](https://dhamma.lankaatlas.org/) and [LankaAtlas.org](https://lankaatlas.org/) ecosystem.
 
-- **Cloudflare (Workers Static Assets)**: [puredhamma-cosmos.chamara-iresh.workers.dev](https://puredhamma-cosmos.chamara-iresh.workers.dev/)
-- **Firebase Hosting**: [dhamma-atlas-puredhamma.web.app](https://dhamma-atlas-puredhamma.web.app/)
-- **DhammaAtlas Portal**: [dhamma-atlas-nibbana.web.app](https://dhamma-atlas-nibbana.web.app/)
+- **Planned Subdomain:** `puredhamma.lankaatlas.org` *(in development — source & local build in this repository)*
+- **LankaAtlas Main Portal:** https://lankaatlas.org/
+- **DhammaAtlas Portal:** https://dhamma.lankaatlas.org/ ([Quote Verifier](https://dhamma.lankaatlas.org/verify/))
+- **Public Read-Only MCP Endpoint (No API Key):** https://mcp.lankaatlas.org/api/mcp
 
 ## Coverage & Verified Dataset
 
@@ -24,6 +25,12 @@
 - **2D Interactive SVG Constellation Map** toggle (and automatic fallback when WebGL is unavailable).
 - **Multi-Lens Explorer**: diacritic-insensitive search (e.g., `sanna` matches `Saññā`), 24 color-coded Topic Clusters, 188 Pāli Concepts with external [Digital Pāḷi Dictionary](https://dpdict.net/) links, and 678 Tipiṭaka Suttas filterable by Nikāya with direct [SuttaCentral](https://suttacentral.net/) links.
 - **Full Cleaned Scholarly Reader**: lazy-loads cleaned essay HTML on demand with Dark Ink / Palm-leaf Parchment toggle, adjustable typography, collapsible Table of Contents, clickable internal PureDhamma cross-links that navigate directly inside the Cosmos with back-history, and inbound/outbound citation lists.
+
+## Machine-Readable & AI Access
+
+- **Ecosystem Discovery:** [`https://lankaatlas.org/llms.txt`](https://lankaatlas.org/llms.txt) · [`https://lankaatlas.org/llms-full.txt`](https://lankaatlas.org/llms-full.txt) · [`https://lankaatlas.org/ecosystem.json`](https://lankaatlas.org/ecosystem.json) · [`https://lankaatlas.org/sitemap.xml`](https://lankaatlas.org/sitemap.xml)
+- **DhammaAtlas Discovery:** [`https://dhamma.lankaatlas.org/llms.txt`](https://dhamma.lankaatlas.org/llms.txt) · [`https://dhamma.lankaatlas.org/sitemap.xml`](https://dhamma.lankaatlas.org/sitemap.xml)
+- **Public Read-Only MCP Endpoint:** `https://mcp.lankaatlas.org/api/mcp` ([Health](https://mcp.lankaatlas.org/healthz))
 
 ## Reproduce & Run Locally
 

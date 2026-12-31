@@ -1,7 +1,19 @@
 {
   "name": "puredhamma-cosmos",
-  "compatibility_date": "2026-12-28",
+  "compatibility_date": "2026-12-31",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "assets": {
     "directory": "./web/dist"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "puredhamma.lankaatlas.org",
+      "custom_domain": true
+    }
+  ]
 }

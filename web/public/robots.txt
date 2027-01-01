@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dhamma-atlas-puredhamma.web.app/sitemap.xml
+Sitemap: https://puredhamma.lankaatlas.org/sitemap.xml

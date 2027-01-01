@@ -1,0 +1,16 @@
+# PureDhamma Cosmos (puredhamma.lankaatlas.org)
+
+Canonical URL: https://puredhamma.lankaatlas.org/
+
+## Scope & Editorial Disclaimer
+Interactive 3D/2D knowledge cosmos and reader for 855 PureDhamma.net English essays across 24 topic clusters, 188 Pāli concepts, and 678 cited Tipiṭaka suttas.
+
+**Provenance & Usage Rights Notice:**
+- PureDhamma.net essays are modern interpretive expositions authored by Lal Ariyaratna (PureDhamma.net) and are distinct from canonical Pāli Tipiṭaka scripture.
+- Original essay text remains subject to the author's rights on PureDhamma.net; AI model training is not granted (`ai-train=no`).
+- Canonical Pāli Tipiṭaka cross-references link to verified public editions (Tipitaka.lk / SuttaCentral).
+
+## Related Canonical Platforms
+- DhammaAtlas Portal: https://dhamma.lankaatlas.org/
+- Tipiṭaka Cosmos: https://tipitaka.lankaatlas.org/
+- LankaAtlas Main Portal: https://lankaatlas.org/

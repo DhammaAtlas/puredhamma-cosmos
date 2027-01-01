@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhamma-atlas-puredhamma.web.app/sitemap.xml
